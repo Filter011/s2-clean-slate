@@ -144,8 +144,7 @@ loc_23470:
 	beq.s	loc_2349E
 
 loc_2348E:
-	move.b	#$C,(Sidekick+top_solid_bit).w
-	move.b	#$D,(Sidekick+lrb_solid_bit).w
+	move.w	#$0C0D,(Sidekick+top_solid_bit).w	; and lrb_solid_bit
 
 BranchTo_JmpTo9_MarkObjGone:
 	jmp	(MarkObjGone).w
