@@ -8,6 +8,7 @@ MapUnc_EOLTitleCards:	mappingsTable
 	mappingsTableEntry.w	EOL_Sonic	; "SONIC GOT" text
 	mappingsTableEntry.w	EOL_Miles	; "MILES GOT" text (Japanese region)
 	mappingsTableEntry.w	EOL_Tails	; "TAILS GOT" text (international region)
+	mappingsTableEntry.w	EOL_Knuckles	; "KNUCKLES GOT" text
 	mappingsTableEntry.w	EOL_Through	; "THROUGH" text
 	mappingsTableEntry.w	EOL_Act		; "ACT" text
 
@@ -61,6 +62,22 @@ EOL_Tails:	spriteHeader	; TAILS GOT
 	spritePiece	$20, 0, 2, 2, $588, 0, 0, 0, 1	; O
 	spritePiece	$2F, 0, 2, 2, $5D4, 0, 0, 0, 1	; T
 EOL_Tails_End
+
+; word_14CDA:
+EOL_Knuckles:	spriteHeader	; KNUCKLES GOT
+	spritePiece	-$78, 0, 2, 2, $5C6, 0, 0, 0, 1
+	spritePiece	-$68, 0, 2, 2, $584, 0, 0, 0, 1
+	spritePiece	-$58, 0, 2, 2, $5D8, 0, 0, 0, 1
+	spritePiece	-$48, 0, 2, 2, $5B4, 0, 0, 0, 1
+	spritePiece	-$38, 0, 2, 2, $5C6, 0, 0, 0, 1
+	spritePiece	-$28, 0, 2, 2, $5C2, 0, 0, 0, 1
+	spritePiece	-$18, 0, 2, 2, $580, 0, 0, 0, 1
+	spritePiece	-8, 0, 2, 2, $5D0, 0, 0, 0, 1
+
+	spritePiece	$10, 0, 2, 2, $5B8, 0, 0, 0, 1
+	spritePiece	$20, 0, 2, 2, $588, 0, 0, 0, 1
+	spritePiece	$2F, 0, 2, 2, $5D4, 0, 0, 0, 1
+EOL_Knuckles_End
 
 ; word_14DA0:
 EOL_Through:	spriteHeader	; THROUGH

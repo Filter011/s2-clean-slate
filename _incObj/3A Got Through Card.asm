@@ -65,6 +65,11 @@ loc_14102:
 	addq.w	#1,d0
 
 loc_14118:
+	cmpi.w	#3,(Player_mode).w
+	bne.s	.notKnuckles
+	moveq	#3,d0
+
+.notKnuckles:
 	move.b	d0,mapping_frame(a0)
 	bsr.w	Obj34_MoveTowardsTargetPosition
 	move.w	x_pixel(a0),d0
@@ -93,7 +98,7 @@ loc_14146:
 	bne.w	Obj34_MoveTowardsTargetPosition
 
 loc_1415E:
-	move.b	#5,mapping_frame(a0)
+	move.b	#6,mapping_frame(a0)
 	bra.w	Obj34_MoveTowardsTargetPosition
 ; ===========================================================================
 
@@ -107,13 +112,13 @@ loc_14168:
 	beq.w	DeleteObject
 	cmpi.b	#metropolis_zone_2,d0
 	bne.s	loc_1418E
-	moveq	#8,d0
+	moveq	#9,d0
 	bra.s	loc_14194
 ; ===========================================================================
 
 loc_1418E:
 	move.b	(Current_Act).w,d0
-	addq.b	#6,d0
+	addq.b	#7,d0
 
 loc_14194:
 	move.b	d0,mapping_frame(a0)
@@ -234,7 +239,7 @@ loc_142CC:
 	andi.b	#1,anim_frame(a0)
 
 loc_142E2:
-	moveq	#$C,d0
+	moveq	#$D,d0
 	add.b	anim_frame(a0),d0
 	move.b	d0,mapping_frame(a0)
 	btst	#4,(Level_frame_counter+1).w

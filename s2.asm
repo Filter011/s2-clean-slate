@@ -229,8 +229,6 @@ zStartupCodeEndLoc:
     padding off ; unfortunately our flags got reset so we have to set them again...
 Z80StartupCodeEnd:
 
-	dc.w	$8104	; value for VDP display mode
-	dc.w	$8F02	; value for VDP increment
 	dc.l	vdpComm($0000,CRAM,WRITE)	; value for CRAM write mode
 	dc.l	vdpComm($0000,VSRAM,WRITE)	; value for VSRAM write mode
 
@@ -298,7 +296,6 @@ Z80InitLoop:
 ClrRAMLoop:
 	move.l	d0,-(a6)	; clear 4 bytes of RAM
 	dbf	d6,ClrRAMLoop	; repeat until the entire RAM is clear
-	move.l	(a5)+,(a4)	; set VDP display mode and increment mode
 	move.l	(a5)+,(a4)	; set VDP to CRAM write
 
 	moveq	#bytesToLcnt($80),d3	; set repeat times
@@ -439,12 +436,9 @@ VintRet:
 Vint_Lag:
 	move.b	(GameModeFlag_TitleCard).w,d0	; pre-level?
 	or.b	(Demo_mode_flag).w,d0	; Demo Mode?
-	bne.s	.isInLevelMode
+	beq.s	VintRet
 	cmpi.l	#Level,(Game_Mode).w	; Zone play mode?
-	beq.s	.isInLevelMode
-
-	bra.s	VintRet
-; ---------------------------------------------------------------------------
+	bne.s	VintRet
 
 ; loc_4C4:
 .isInLevelMode:
@@ -476,7 +470,7 @@ Vint_Lag:
 .afterSetPalette:
 	move.w	(Hint_counter_reserve).w,(a5)
 
-	bra.w	VintRet
+	bra.s	VintRet
 ; ---------------------------------------------------------------------------
 
 Vint0_noWater:
@@ -539,7 +533,7 @@ Vint_Level:
 	tst.b	(Teleport_timer).w
 	beq.s	.setNormalOrUnderwaterPalette
 	tst.b	(Game_paused).w	; is the game paused?
-	bne.w	.afterPaletteSetup	; if yes, branch
+	bne.s	.afterPaletteSetup	; if yes, branch
 	subq.b	#1,(Teleport_timer).w
 	bne.s	+
 	clr.b	(Teleport_flag).w
@@ -3773,13 +3767,13 @@ results_screen_object_size = 8
 Obj3A_SubObjectMetadata:
 	;                               start X,          target X, start Y, routine, map frame
 	results_screen_object  spriteScreenPositionX(            0-96), spriteScreenPositionXCentered(  0),     -56,       2,         0
-	results_screen_object  spriteScreenPositionX( screen_width+64), spriteScreenPositionXCentered(-32),     -38,       4,         3
-	results_screen_object  spriteScreenPositionX(screen_width+128), spriteScreenPositionXCentered( 32),     -38,       6,         4
-	results_screen_object  spriteScreenPositionX(screen_width+184), spriteScreenPositionXCentered( 88),     -50,       8,         6
-	results_screen_object  spriteScreenPositionX(screen_width+400), spriteScreenPositionXCentered(  0),      48,       4,         9
-	results_screen_object  spriteScreenPositionX(screen_width+352), spriteScreenPositionXCentered(  0),       0,       4,        $A
-	results_screen_object  spriteScreenPositionX(screen_width+368), spriteScreenPositionXCentered(  0),      16,       4,        $B
-	results_screen_object  spriteScreenPositionX(screen_width+384), spriteScreenPositionXCentered(  0),      32,     $16,        $E
+	results_screen_object  spriteScreenPositionX( screen_width+64), spriteScreenPositionXCentered(-32),     -38,       4,         4
+	results_screen_object  spriteScreenPositionX(screen_width+128), spriteScreenPositionXCentered( 32),     -38,       6,         5
+	results_screen_object  spriteScreenPositionX(screen_width+184), spriteScreenPositionXCentered( 88),     -50,       8,         7
+	results_screen_object  spriteScreenPositionX(screen_width+400), spriteScreenPositionXCentered(  0),      48,       4,        $A
+	results_screen_object  spriteScreenPositionX(screen_width+352), spriteScreenPositionXCentered(  0),       0,       4,        $B
+	results_screen_object  spriteScreenPositionX(screen_width+368), spriteScreenPositionXCentered(  0),      16,       4,        $C
+	results_screen_object  spriteScreenPositionX(screen_width+384), spriteScreenPositionXCentered(  0),      32,     $16,        $F
 Obj3A_SubObjectMetadata_End:
 ; ===========================================================================
 
