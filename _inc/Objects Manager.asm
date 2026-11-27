@@ -19,16 +19,15 @@
 ObjectsManager:
 	moveq	#0,d0
 	move.b	(Obj_placement_routine).w,d0
-	move.w	ObjectsManager_States(pc,d0.w),d0
 	jmp	ObjectsManager_States(pc,d0.w)
 ; ===========================================================================
-ObjectsManager_States: offsetTable
-	offsetTableEntry.w ObjectsManager_Init		; 0
-	offsetTableEntry.w ObjectsManager_Main		; 2
+ObjectsManager_States:
+	bra.w	ObjectsManager_Init		; 0
+	bra.w	ObjectsManager_Main		; 2
 ; ===========================================================================
 ; loc_17AB8
 ObjectsManager_Init:
-	addq.b	#2,(Obj_placement_routine).w
+	addq.b	#4,(Obj_placement_routine).w
 	move.w	(Current_ZoneAndAct).w,d0 ; If level == $0F01 (ARZ 2)...
 	ror.b	#1,d0			; then this yields $0F80...
 	lsr.w	#5,d0			; and this yields $003E.

@@ -7,17 +7,16 @@
 RingsManager:
 	moveq	#0,d0
 	move.b	(Rings_manager_routine).w,d0
-	move.w	RingsManager_States(pc,d0.w),d0
 	jmp	RingsManager_States(pc,d0.w)
 ; ===========================================================================
 ; off_16F96:
-RingsManager_States:	offsetTable
-	offsetTableEntry.w RingsManager_Init	;   0
-	offsetTableEntry.w RingsManager_Main	;   2
+RingsManager_States:
+	bra.w	RingsManager_Init	;   0
+	bra.w	RingsManager_Main	;   2
 ; ===========================================================================
 ; loc_16F9A:
 RingsManager_Init:
-	addq.b	#2,(Rings_manager_routine).w ; => RingsManager_Main
+	addq.b	#4,(Rings_manager_routine).w ; => RingsManager_Main
 
 	clearRAM Ring_Positions,Ring_Positions_End
 	; d0 = 0
