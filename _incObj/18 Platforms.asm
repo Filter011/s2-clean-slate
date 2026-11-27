@@ -170,8 +170,6 @@ Obj18_FullSolid:
 Obj18_Nudge:
 	move.b	obj18_y_offset(a0),d0
 	jsr	(CalcSine).w
-;	move.w	#$400,d1
-;	muls.w	d1,d0
 	moveq	#10,d1
 	ext.l	d0
 	asl.l	d1,d0
