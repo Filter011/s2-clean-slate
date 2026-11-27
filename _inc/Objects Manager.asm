@@ -260,8 +260,6 @@ return_17F7E:
 ; Find an empty object array
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 ; loc_17FDA: ; allocObject: ; SingleObjLoad:
 AllocateObject:
 	lea	(Dynamic_Object_RAM).w,a1 ; a1=object
@@ -279,8 +277,6 @@ return_17FF8:
 ; Single object loading subroutine
 ; Find an empty object array AFTER the current one in the table
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 
 ; loc_17FFA: ; allocObjectAfterCurrent: ; SingleObjLoad2:
 AllocateObjectAfterCurrent:
