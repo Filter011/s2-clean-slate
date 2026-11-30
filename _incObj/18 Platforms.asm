@@ -170,10 +170,7 @@ Obj18_FullSolid:
 Obj18_Nudge:
 	move.b	obj18_y_offset(a0),d0
 	jsr	(CalcSine).w
-	moveq	#10,d1
-	ext.l	d0
-	asl.l	d1,d0
-	swap	d0
+	asr.w	#6,d0
 	add.w	obj18_y_actual(a0),d0
 	move.w	d0,y_pos(a0)
 	rts
@@ -186,8 +183,9 @@ Obj18_Nudge:
 
 ; sub_10638:
 Obj18_Move:
-	moveq	#%1111,d0		; filter for t bits
-	and.b	subtype(a0),d0
+	moveq	#0,d0
+	move.b	subtype(a0),d0
+	andi.w	#%1111,d0		; filter for t bits
 	add.w	d0,d0
 	move.w	Obj18_Behaviours(pc,d0.w),d1
 	jmp	Obj18_Behaviours(pc,d1.w)
