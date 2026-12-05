@@ -31,7 +31,7 @@ Obj2F_Init:
 	move.w	#ArtTile_ArtKos_LevelArt|palette_line_2|high_priority,art_tile(a0)
 	move.b	#1<<render_flags.level_fg|1<<render_flags.explicit_height,render_flags(a0)
 	move.b	#$10,width_pixels(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	moveq	#0,d0
 	move.b	subtype(a0),d0
 	andi.w	#$1E,d0
@@ -224,7 +224,7 @@ Obj32_Init:
 	move.l	#Obj32_VelArray2,objoff_3C(a0)
 +
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 ; loc_23582:
 Obj32_Main:
 	move.w	(Chain_Bonus_counter).w,objoff_38(a0)

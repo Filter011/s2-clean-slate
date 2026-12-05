@@ -182,7 +182,7 @@ loc_38546:
 	move.b	#$2A,subtype(a1) ; <== ObjA2_SubObjData
 	move.b	render_flags(a0),render_flags(a1)
 	move.b	#5,mapping_frame(a1)
-	move.w	#4*$80,priority(a1)
+	move.w	#priority4,priority(a1)
 	move.w	#$78,objoff_2A(a1)
 	move.w	a0,objoff_2C(a1)
 	move.w	a1,(a2)+

@@ -131,7 +131,7 @@ Obj57_Main_Sub0_Standard:
 	lea	Ani_obj57(pc),a1
 	bsr.w	AnimateBoss
 	bsr.w	Obj57_TransferPositions
-	move.w	#object_display_list_size*3,d0
+	move.w	#priority3,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 ;loc_3116E:
@@ -150,7 +150,7 @@ Obj57_Main_Sub2_Standard:
 	lea	Ani_obj57(pc),a1
 	bsr.w	AnimateBoss
 	bsr.w	Obj57_TransferPositions
-	move.w	#object_display_list_size*3,d0
+	move.w	#priority3,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 ;loc_311AA:
@@ -189,7 +189,7 @@ Obj57_Main_Sub4_Standard:
 	lea	Ani_obj57(pc),a1
 	bsr.w	AnimateBoss
 	bsr.w	Obj57_TransferPositions
-	move.w	#object_display_list_size*3,d0
+	move.w	#priority3,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 ;loc_3124A:
@@ -244,7 +244,7 @@ Obj57_Main_Sub6_Standard:
 	lea	Ani_obj57(pc),a1
 	bsr.w	AnimateBoss
 	bsr.s	Obj57_TransferPositions
-	move.w	#object_display_list_size*3,d0
+	move.w	#priority3,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 ;loc_3130A:
@@ -341,7 +341,7 @@ Obj57_LoadStoneSpike:
 	move.l	#Obj57_MapUnc_316EC,mappings(a1)
 	move.w	#ArtTile_ArtUnc_FallingRocks,art_tile(a1)
 	ori.b	#1<<render_flags.level_fg,render_flags(a1)
-	move.w	#3*$80,priority(a1)
+	move.w	#priority3,priority(a1)
 	move.b	#$D,mapping_frame(a1)
 	tst.b	d2
 	bne.s	return_31438	; stone
@@ -429,7 +429,7 @@ Obj57_Main_Sub8_Standard:
 	move.w	(Boss_Y_pos).w,y_pos(a0)
 	move.w	(Boss_X_pos).w,x_pos(a0)
 	bsr.w	Obj57_TransferPositions
-	move.w	#object_display_list_size*3,d0
+	move.w	#priority3,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 ;loc_31526:
@@ -476,7 +476,7 @@ Obj57_Main_SubA_Standard:
 	move.w	(Boss_Y_pos).w,y_pos(a0)
 	move.w	(Boss_X_pos).w,x_pos(a0)
 	bsr.w	Obj57_TransferPositions
-	move.w	#object_display_list_size*3,d0
+	move.w	#priority3,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 ;loc_315A6:
@@ -500,7 +500,7 @@ Obj57_Main_SubC_Standard:
 	lea	Ani_obj57(pc),a1
 	bsr.w	AnimateBoss
 	bsr.w	Obj57_TransferPositions
-	move.w	#object_display_list_size*3,d0
+	move.w	#priority3,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 

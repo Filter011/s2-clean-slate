@@ -27,7 +27,7 @@ Obj26_Init:
 	move.l	#Obj26_MapUnc_12D36,mappings(a0)
 	move.w	#ArtTile_ArtNem_Powerups,art_tile(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#3*$80,priority(a0)
+	move.w	#priority3,priority(a0)
 	move.b	#$F,width_pixels(a0)
 
 	lea	(Object_Respawn_Table).w,a2

@@ -11,7 +11,7 @@ Obj75:
 	jmp	Obj75_Index(pc,d1.w)
 ; ===========================================================================
 +
-	move.w	#object_display_list_size*5,d0
+	move.w	#priority5,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 ; off_28BE8:
@@ -26,7 +26,7 @@ Obj75_Init:
 	move.l	#Obj75_MapUnc_28D8A,mappings(a0)
 	move.w	#ArtTile_ArtKos_LevelArt|palette_line_1,art_tile(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#5*$80,priority(a0)
+	move.w	#priority5,priority(a0)
 	move.b	#$10,width_pixels(a0)
 	move.w	x_pos(a0),objoff_30(a0)
 	move.w	y_pos(a0),objoff_32(a0)
@@ -47,7 +47,7 @@ Obj75_Init:
 	cmpi.b	#$F,d1
 	bne.s	+
 	addq.b	#2,routine(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	move.b	#2,mapping_frame(a0)
 	rts
 ; ===========================================================================

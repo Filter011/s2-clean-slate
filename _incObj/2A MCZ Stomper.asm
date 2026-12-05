@@ -20,7 +20,7 @@ Obj2A_Init:
 	move.w	#ArtTile_ArtKos_LevelArt|palette_line_2,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg|1<<render_flags.explicit_height,render_flags(a0)
 	move.b	#$10,width_pixels(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	move.w	y_pos(a0),objoff_32(a0)
 	move.b	#$50,y_radius(a0)
 ; loc_11610:

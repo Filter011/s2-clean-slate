@@ -35,7 +35,7 @@ Obj70_LoadSubObject:
 	move.l	#Obj70_MapUnc_28786,mappings(a1)
 	move.w	#ArtTile_ArtNem_MtzWheel|palette_line_3,art_tile(a1)
 	move.b	#1<<render_flags.level_fg,render_flags(a1)
-	move.w	#4*$80,priority(a1)
+	move.w	#priority4,priority(a1)
 	move.b	#$10,width_pixels(a1)
 	move.w	d2,objoff_32(a1)
 	move.w	d3,objoff_30(a1)

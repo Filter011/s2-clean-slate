@@ -15,7 +15,7 @@ Obj11:
 	jmp	Obj11_Index(pc,d1.w)
 ; ===========================================================================
 +	; child sprite objects only need to be drawn
-	move.w	#object_display_list_size*3,d0
+	move.w	#priority3,d0
 	bra.w	DisplaySprite3
 ; ===========================================================================
 ; off_F68C:
@@ -30,7 +30,7 @@ Obj11_Init:
 	addq.b	#2,routine(a0)
 	move.l	#Obj11_MapUnc_FC70,mappings(a0)
 	move.w	#ArtTile_ArtNem_EHZ_Bridge|palette_line_2,art_tile(a0)
-	move.w	#3*$80,priority(a0)
+	move.w	#priority3,priority(a0)
 	cmpi.b	#hidden_palace_zone,(Current_Zone).w	; is this an HPZ bridge?
 	bne.s	+			; if not, branch
 	addq.b	#4,routine(a0)

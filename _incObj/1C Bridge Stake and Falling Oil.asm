@@ -17,7 +17,7 @@ Obj1C_Index:	offsetTable
 objsubdecl macro frame, mapaddr,artaddr,width,priority
 	dc.l frame<<24|mapaddr
 	dc.w artaddr
-	dc.w priority*$80
+	dc.w Object_Display_Lists|priority<<7
 	dc.b width
 	even
     endm

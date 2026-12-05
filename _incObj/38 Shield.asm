@@ -18,7 +18,7 @@ Obj38_Main:
 	addq.b	#2,routine(a0)
 	move.l	#Obj38_MapUnc_1DBE4,mappings(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#1*$80,priority(a0)
+	move.w	#priority1,priority(a0)
 	move.b	#$18,width_pixels(a0)
 	move.w	#ArtTile_ArtNem_Shield,art_tile(a0)
 ; loc_1D92C:

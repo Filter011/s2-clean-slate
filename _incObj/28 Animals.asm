@@ -104,7 +104,7 @@ Obj28_Init:
 	move.l	(a1)+,mappings(a0)
 	move.b	#$C,y_radius(a0)
 	move.b	#1<<render_flags.level_fg|1<<render_flags.x_flip,render_flags(a0)
-	move.w	#6*$80,priority(a0)
+	move.w	#priority6,priority(a0)
 	move.b	#8,width_pixels(a0)
 	move.b	#7,anim_frame_duration(a0)
 	move.b	#2,mapping_frame(a0)
@@ -219,6 +219,6 @@ Obj28_Prison:
 	subq.w	#1,objoff_36(a0)
 	bne.s	+
 	move.b	#2,routine(a0)
-	move.w	#1*$80,priority(a0)
+	move.w	#priority1,priority(a0)
 +
 	bra.w	DisplaySprite

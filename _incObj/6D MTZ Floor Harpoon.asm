@@ -26,7 +26,7 @@ Obj6D_Init:
 	move.w	#ArtTile_ArtNem_MtzSpike|palette_line_1,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#4,width_pixels(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	move.w	x_pos(a0),floorspike_initial_x_pos(a0)
 	move.w	y_pos(a0),floorspike_initial_y_pos(a0)
 	move.b	#$84,collision_flags(a0)

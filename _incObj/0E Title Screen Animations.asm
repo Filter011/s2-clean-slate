@@ -34,7 +34,7 @@ Obj0E_Index: offsetTable
 Obj0E_Init:
 	move.l	#Obj0E_MapUnc_136A8,mappings(a0)
 	move.w	#ArtTile_ArtNem_TitleSprites,art_tile(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	move.b	subtype(a0),routine(a0)
 	bra.s	Obj0E
 ; ===========================================================================
@@ -305,7 +305,7 @@ Obj0E_Tails_Index: offsetTable
 
 Obj0E_Tails_Init:
 	addq.b	#2,routine_secondary(a0)	; Obj0E_Tails_Move
-	move.w	#3*$80,priority(a0)
+	move.w	#priority3,priority(a0)
 	move.w	#spriteScreenPositionXCentered(-72),x_pixel(a0)
 	move.w	#spriteScreenPositionYCentered(-24),y_pixel(a0)
 	move.b	#1,anim(a0)
@@ -361,7 +361,7 @@ Obj0E_LogoTop_Init:
 	bmi.s	+
 	move.b	#$A,mapping_frame(a0)
 +
-	move.w	#2*$80,priority(a0)
+	move.w	#priority2,priority(a0)
 	move.w	#spriteScreenPositionXCentered(0),x_pixel(a0)
 	move.w	#spriteScreenPositionYCentered(-8),y_pixel(a0)
 ; loc_1310A:
@@ -388,7 +388,7 @@ Obj0E_MaskingSprite_Init:
 	addq.b	#2,routine_secondary(a0)	; BranchTo12_DisplaySprite
 	move.w	#ArtTile_ArtNem_Title,art_tile(a0)
 	move.b	#$11,mapping_frame(a0)
-	move.w	#2*$80,priority(a0)
+	move.w	#priority2,priority(a0)
 	; Masking sprites normally must have an X coordinate of 0. I don't
 	; know why it isn't set to that here, but it is corrected to 0 in
 	; 'TitleScreen_Loop'.
@@ -418,7 +418,7 @@ Obj0E_FlashingStar_Init:
 	move.b	#$C,mapping_frame(a0)
 	ori.w	#high_priority,art_tile(a0)
 	move.b	#2,anim(a0)
-	move.w	#1*$80,priority(a0)
+	move.w	#priority1,priority(a0)
 	move.w	#spriteScreenPositionXCentered(-32),x_pixel(a0)
 	move.w	#spriteScreenPositionYCentered(-72),y_pixel(a0)
 	move.w	#4,obj0e_counter(a0)
@@ -491,7 +491,7 @@ Obj0E_SonicHand_Index: offsetTable
 Obj0E_SonicHand_Init:
 	addq.b	#2,routine_secondary(a0)	; Obj0E_SonicHand_Move
 	move.b	#9,mapping_frame(a0)
-	move.w	#2*$80,priority(a0)
+	move.w	#priority2,priority(a0)
 	move.w	#spriteScreenPositionXCentered(37),x_pixel(a0)
 	move.w	#spriteScreenPositionYCentered(-49),y_pixel(a0)
 
@@ -529,7 +529,7 @@ Obj0E_TailsHand_Index: offsetTable
 Obj0E_TailsHand_Init:
 	addq.b	#2,routine_secondary(a0)	; Obj0E_TailsHand_Move
 	move.b	#$13,mapping_frame(a0)
-	move.w	#2*$80,priority(a0)
+	move.w	#priority2,priority(a0)
 	move.w	#spriteScreenPositionXCentered(-17),x_pixel(a0)
 	move.w	#spriteScreenPositionYCentered(-27),y_pixel(a0)
 
@@ -565,7 +565,7 @@ Obj0E_FallingStar_Index: offsetTable
 Obj0E_FallingStar_Init:
 	addq.b	#2,routine_secondary(a0)	; Obj0E_FallingStar_Main
 	move.b	#$C,mapping_frame(a0)
-	move.w	#5*$80,priority(a0)
+	move.w	#priority5,priority(a0)
 	move.w	#spriteScreenPositionXCentered(80),x_pixel(a0)
 	move.w	#spriteScreenPositionYCentered(-112),y_pixel(a0)
 	move.b	#3,anim(a0)

@@ -28,7 +28,7 @@ Obj3D_Init:
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#$10,width_pixels(a0)
 	bset	#status.npc.no_balancing,status(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 ; loc_24E26:
 Obj3D_Main:
 	move.b	(MainCharacter+anim).w,objoff_32(a0)

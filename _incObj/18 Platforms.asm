@@ -59,7 +59,7 @@ Obj18_Init:
 
 .notMapARZ:
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	move.w	y_pos(a0),obj18_y_actual(a0)
 	move.w	y_pos(a0),obj18_y_origin(a0)
 	move.w	x_pos(a0),obj18_x_origin(a0)

@@ -134,7 +134,7 @@ loc_37EFC:
 	dbf	d6,-
 
 loc_37F6C:
-	move.w	#object_display_list_size*5,d0
+	move.w	#priority5,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 

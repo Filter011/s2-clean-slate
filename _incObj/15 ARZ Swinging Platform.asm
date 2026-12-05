@@ -11,7 +11,7 @@ Obj15:
 	jmp	Obj15_Index(pc,d1.w)
 ; ---------------------------------------------------------------------------
 +
-	move.w	#object_display_list_size*4,d0
+	move.w	#priority4,d0
 	bra.w	DisplaySprite3
 ; ===========================================================================
 ; off_FCBC: Obj15_States:
@@ -30,7 +30,7 @@ Obj15_Init:
 	move.l	#Obj15_MapUnc_101E8,mappings(a0)
 	move.w	#ArtTile_ArtNem_OOZSwingPlat|palette_line_2,art_tile(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#3*$80,priority(a0)
+	move.w	#priority3,priority(a0)
 	move.b	#$20,width_pixels(a0)
 	move.b	#$10,y_radius(a0)
 	move.w	y_pos(a0),objoff_38(a0)
@@ -68,7 +68,7 @@ Obj15_Init:
 	cmpi.b	#$20,d4
 	bne.s	+
 	move.b	#4,routine(a1)
-	move.w	#4*$80,priority(a1)
+	move.w	#priority4,priority(a1)
 	move.b	#$10,width_pixels(a1)
 	move.b	#$50,y_radius(a1)
 	bset	#render_flags.explicit_height,render_flags(a1)

@@ -1759,6 +1759,7 @@ Level_FromCheckpoint:
 	move.b	d0,(Update_HUD_score).w
 	move.b	d0,(Update_HUD_rings).w
 	move.b	d0,(Update_HUD_timer).w
+	move.l	#ObjectsManager_Init,(Obj_placement_routine).w
 	jsr	(ObjectsManager).w
 	jsr	(RingsManager).w
 	jsr	(SpecialCNZBumpers).l
@@ -3624,7 +3625,7 @@ TitleScreen_SetFinalState:
 	bsr.w	TitleScreen_InitSprite
 	move.b	#ObjID_TitleIntro,id(a1)
 	move.b	#$A,routine(a1)
-	move.w	#2*$80,priority(a1)
+	move.w	#priority2,priority(a1)
 	move.b	#9,mapping_frame(a1)
 	move.b	#4,routine_secondary(a1)
 	move.w	#spriteScreenPositionXCentered(33),x_pixel(a1)
@@ -3637,7 +3638,7 @@ TitleScreen_SetFinalState:
 	move.b	#4,routine(a1)
 	move.b	#4,mapping_frame(a1)
 	move.b	#6,routine_secondary(a1)
-	move.w	#3*$80,priority(a1)
+	move.w	#priority3,priority(a1)
 	move.w	#spriteScreenPositionXCentered(-88),x_pixel(a1)
 	move.w	#spriteScreenPositionYCentered(-80),y_pixel(a1)
 
@@ -3646,7 +3647,7 @@ TitleScreen_SetFinalState:
 	bsr.w	TitleScreen_InitSprite
 	move.b	#ObjID_TitleIntro,id(a1)
 	move.b	#$10,routine(a1)
-	move.w	#2*$80,priority(a1)
+	move.w	#priority2,priority(a1)
 	move.b	#$13,mapping_frame(a1)
 	move.b	#4,routine_secondary(a1)
 	move.w	#spriteScreenPositionXCentered(-19),x_pixel(a1)
@@ -3705,7 +3706,7 @@ TitleScreen_SetFinalState:
 TitleScreen_InitSprite:
 	move.l	#Obj0E_MapUnc_136A8,mappings(a1)
 	move.w	#ArtTile_ArtNem_TitleSprites,art_tile(a1)
-	move.w	#4*$80,priority(a1)
+	move.w	#priority4,priority(a1)
 	rts
 ; End of function TitleScreen_InitSprite
 

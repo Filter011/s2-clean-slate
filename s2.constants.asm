@@ -1559,9 +1559,7 @@ Sonic_LastLoadedDPLC:		ds.b	1	; mapping frame number when Sonic last had his til
 				ds.b	1	; unused
 Primary_Angle:			ds.b	1
 Secondary_Angle:		ds.b	1
-				ds.b	2	; unused
-Obj_placement_routine:		ds.b	1
-				ds.b	1	; unused
+Obj_placement_routine:		ds.l	1
 Camera_X_pos_last:		ds.w	1	; Camera_X_pos_coarse from the previous frame
 Camera_X_pos_last_End:
 

@@ -20,7 +20,7 @@ Obj7F_Init:
 	move.w	#ArtTile_ArtNem_VineSwitch|palette_line_3,art_tile(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#8,width_pixels(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 ; loc_2981E:
 Obj7F_Main:
 	lea	objoff_30(a0),a2

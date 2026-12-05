@@ -21,7 +21,7 @@ Obj0C_Init:
 	move.w	#ArtTile_ArtNem_FloatPlatform|palette_line_3|high_priority,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#$10,width_pixels(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	move.w	y_pos(a0),d0
 	subi.w	#$10,d0
 	move.w	d0,objoff_3A(a0)

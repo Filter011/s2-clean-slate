@@ -23,6 +23,7 @@ Obj0F_Init:
 	move.w	#ArtTile_ArtNem_FontStuff_TtlScr,art_tile(a0)
 	andi.b	#1,(Title_screen_option).w
 	move.b	(Title_screen_option).w,mapping_frame(a0)
+	move.w	#priority0,priority(a0)
 
 ; loc_13644:
 Obj0F_Main:

@@ -30,7 +30,7 @@ Obj02_Init:
 	move.b	#$F,y_radius(a0) ; this sets Tails' collision height (2*pixels) to less than Sonic's height
 	move.b	#9,x_radius(a0)
 	move.l	#MapUnc_Tails,mappings(a0)
-	move.w	#2*$80,priority(a0)
+	move.w	#priority2,priority(a0)
 	move.b	#$18,width_pixels(a0)
 	move.b	#1<<render_flags.on_screen|1<<render_flags.level_fg,render_flags(a0) ; render_flags(Tails) = $80 | initial render_flags(Sonic)
 	move.w	#$600,(Tails_top_speed).w	; set Tails' top speed
@@ -998,7 +998,7 @@ Tails_Jump:
 	add.w	d0,y_vel(a0)	; make Tails jump (in Y)
 	bset	#status.player.in_air,status(a0)
 	bclr	#status.player.pushing,status(a0)
-	addq.l	#4,sp
+	addq.w	#4,sp
 	st.b	jumping(a0)
 	clr.b	stick_to_convex(a0)
 	moveq	#SndID_Jump,d0
@@ -1343,7 +1343,7 @@ Tails_CheckSpindash:
 	move.b	#AniIDSonAni_Spindash,anim(a0)
 	moveq	#SndID_SpindashRev,d0
 	jsr	(PlaySound).w
-	addq.l	#4,sp
+	addq.w	#4,sp
 	st.b	spindash_flag(a0)
 	clr.w	spindash_counter(a0)
 	cmpi.b	#12,air_left(a0)	; if he's drowning, branch to not make dust
@@ -1437,7 +1437,7 @@ loc_1C7F8:
 	move.w	#$800,spindash_counter(a0)
 
 loc_1C828:
-	addq.l	#4,sp
+	addq.w	#4,sp
 	cmpi.w	#(screen_height/2)-16,(Camera_Y_pos_bias).w
 	beq.s	loc_1C83C
 	bhs.s	+

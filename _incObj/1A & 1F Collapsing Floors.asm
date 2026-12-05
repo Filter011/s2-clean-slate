@@ -31,7 +31,7 @@ Obj1A_Init:
 	move.l	#Obj1A_MapUnc_10C6C,mappings(a0)
 	move.w	#ArtTile_ArtKos_LevelArt|palette_line_2,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	move.b	#7,collapsing_platform_delay_counter(a0)
 	move.b	subtype(a0),mapping_frame(a0)
 	move.l	#Obj1A_DelayData,collapsing_platform_delay_pointer(a0)
@@ -140,7 +140,7 @@ Obj1F_Init:
 	move.l	#Obj1F_MapUnc_10F0C,mappings(a0)
 	move.w	#ArtTile_ArtNem_MZ_Platform|palette_line_2,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	move.b	#7,collapsing_platform_delay_counter(a0)
 	move.b	#$44,width_pixels(a0)
 	lea	Obj1F_DelayData_EvenSubtype(pc),a4

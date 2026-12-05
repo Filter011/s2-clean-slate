@@ -57,7 +57,7 @@ off_3D51A:	offsetTable
 loc_3D52A:
 	addq.b	#2,routine_secondary(a0)
 	move.b	#3,mapping_frame(a0)
-	move.w	#5*$80,priority(a0)
+	move.w	#priority5,priority(a0)
 	lea	ChildObjC7_Shoulder(pc),a2
 	bsr.w	LoadChildObject
 	lea	ChildObjC7_FrontForearm(pc),a2
@@ -879,7 +879,7 @@ off_3DCB4:	offsetTable
 loc_3DCB8:
 	addq.b	#2,routine_secondary(a0)
 	move.b	#$B,mapping_frame(a0)
-	move.w	#5*$80,priority(a0)
+	move.w	#priority5,priority(a0)
 
 return_3DCCA:
 	rts
@@ -905,7 +905,7 @@ off_3DCE4:	offsetTable
 loc_3DCEE:
 	addq.b	#2,routine_secondary(a0)
 	move.b	#6,mapping_frame(a0)
-	move.w	#5*$80,priority(a0)
+	move.w	#priority5,priority(a0)
 	rts
 ; ===========================================================================
 
@@ -939,7 +939,7 @@ off_3DD38:	offsetTable
 loc_3DD3C:
 	addq.b	#2,routine_secondary(a0)
 	move.b	#$A,mapping_frame(a0)
-	move.w	#5*$80,priority(a0)
+	move.w	#priority5,priority(a0)
 
 return_3DD4E:
 	rts
@@ -961,7 +961,7 @@ loc_3DD64:
 	addq.b	#2,routine_secondary(a0)
 	move.b	#$10,mapping_frame(a0)
 	ori.w	#high_priority,art_tile(a0)
-	move.w	#1*$80,priority(a0)
+	move.w	#priority1,priority(a0)
 	move.w	#$A0,objoff_2A(a0)
 	lea	(MainCharacter).w,a1 ; a1=character
 	move.w	x_pos(a1),x_pos(a0)
@@ -1054,7 +1054,7 @@ off_3DE7E:	offsetTable
 loc_3DE82:
 	addq.b	#2,routine_secondary(a0)
 	move.b	#$14,mapping_frame(a0)
-	move.w	#1*$80,priority(a0)
+	move.w	#priority1,priority(a0)
 	ori.w	#high_priority,art_tile(a0)
 	move.w	#4,objoff_2A(a0)
 	jmp	(DisplaySprite).w
@@ -1089,7 +1089,7 @@ loc_3DED8:
 	addq.b	#2,routine_secondary(a0)
 	move.b	#$E,mapping_frame(a0)
 	move.b	#$89,collision_flags(a0)
-	move.w	#5*$80,priority(a0)
+	move.w	#priority5,priority(a0)
 	move.b	#$C,width_pixels(a0)
 	lea	byte_3DF00(pc),a1
 	bsr.w	loc_3E282
@@ -1130,7 +1130,7 @@ loc_3DF4C:
 	move.b	#6,routine_secondary(a0)
 	move.l	#Obj58_MapUnc_2D50A,mappings(a0)
 	move.w	#ArtTile_ArtNem_FieryExplosion,art_tile(a0)
-	move.w	#1*$80,priority(a0)
+	move.w	#priority1,priority(a0)
 	move.b	#7,anim_frame_duration(a0)
 	move.b	#0,mapping_frame(a0)
 	moveq	#SndID_BossExplosion,d0

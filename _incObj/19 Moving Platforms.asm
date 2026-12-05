@@ -45,7 +45,7 @@ Obj19_Init:
 	lea	Obj19_SubtypeProperties(pc,d0.w),a2
 	move.b	(a2)+,width_pixels(a0)
 	move.b	(a2)+,mapping_frame(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	move.w	x_pos(a0),objoff_30(a0)
 	move.w	y_pos(a0),objoff_32(a0)
 	andi.b	#$F,subtype(a0)
@@ -82,8 +82,9 @@ JmpTo20_DeleteObject ; JmpTo
 ; ---------------------------------------------------------------------------
 ; loc_220E8:
 Obj19_Move:
-	moveq	#$F,d0
-	and.b	subtype(a0),d0
+	moveq	#0,d0
+	move.b	subtype(a0),d0
+	andi.w	#$F,d0
 	add.w	d0,d0
 	move.w	Obj19_MoveTypes(pc,d0.w),d1
 	jmp	Obj19_MoveTypes(pc,d1.w)

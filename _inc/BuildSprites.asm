@@ -93,7 +93,7 @@ BuildSprites_NextObj:
 
 BuildNextPriority:
 	lea	$80(a5),a5
-	cmpa.l	#Object_Display_Lists_End,a5
+	cmpa.w	#Object_Display_Lists_End,a5
 	blo.w	BuildPriorityLoop
 	move.w	d7,d6
 	bmi.s	loc_1AE18
@@ -125,9 +125,9 @@ Build_1AE58:
 	cmpi.w	#320,d3
 	bge.s	BuildSprites_NextObj
 	addi.w	#128,d0
+	sub.w	4(a3),d1
 	btst	#4,d6
 	beq.s	.assumeheight
-	sub.w	4(a3),d1
 	move.b	mainspr_height(a0),d2
 	add.w	d2,d1
 	and.w	(Screen_Y_wrap_value).w,d1
@@ -141,7 +141,6 @@ Build_1AE58:
 	bra.s	Build_1AEE4
 
 .assumeheight:
-	sub.w	4(a3),d1
 	addi.w  #128,d1
 	and.w	(Screen_Y_wrap_value).w,d1
 	cmpi.w	#-32+128,d1

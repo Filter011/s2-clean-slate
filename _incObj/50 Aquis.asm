@@ -34,7 +34,7 @@ Obj50_Init:
 	move.w	#ArtTile_ArtNem_Aquis|palette_line_1,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#$A,collision_flags(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	move.b	#$10,width_pixels(a0)
 	move.w	#-$100,x_vel(a0)
 	move.b	subtype(a0),d0
@@ -65,7 +65,7 @@ Obj50_Init:
 	move.l	#Obj50_MapUnc_2CF94,mappings(a1)
 	move.w	#ArtTile_ArtNem_Aquis|palette_line_1,art_tile(a1)
 	ori.b	#1<<render_flags.level_fg,render_flags(a1)
-	move.w	#3*$80,priority(a1)
+	move.w	#priority3,priority(a1)
 	move.b	status(a0),status(a1)
 	move.b	#3,anim(a1)
 	move.l	a1,Obj50_child(a0)
@@ -151,7 +151,7 @@ Obj50_ChkIfShoot:
 	move.l	#Obj50_MapUnc_2CF94,mappings(a1)
 	move.w	#ArtTile_ArtNem_Aquis|palette_line_1,art_tile(a1)
 	ori.b	#1<<render_flags.level_fg,render_flags(a1)
-	move.w	#3*$80,priority(a1)
+	move.w	#priority3,priority(a1)
 	move.b	#$98,collision_flags(a1)
 	move.b	#2,anim(a1)
 	moveq	#$A,d0		; set y offset

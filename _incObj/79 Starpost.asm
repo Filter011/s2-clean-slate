@@ -23,7 +23,7 @@ Obj79_Init:
 	move.w	#ArtTile_ArtNem_Checkpoint,art_tile(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#8,width_pixels(a0)
-	move.w	#5*$80,priority(a0)
+	move.w	#priority5,priority(a0)
 	lea	(Object_Respawn_Table).w,a2
 	moveq	#0,d0
 	move.b	respawn_index(a0),d0
@@ -80,7 +80,7 @@ Obj79_CheckActivation:
 	move.w	art_tile(a0),art_tile(a1)
 	move.b	#1<<render_flags.level_fg,render_flags(a1)
 	move.b	#8,width_pixels(a1)
-	move.w	#4*$80,priority(a1)
+	move.w	#priority4,priority(a1)
 	move.b	#2,mapping_frame(a1)
 	move.w	#$20,objoff_36(a1)
 	move.w	a0,parent(a1)

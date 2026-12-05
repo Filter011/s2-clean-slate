@@ -12,7 +12,7 @@ Obj85:
 	sub.w	(Camera_X_pos_coarse).w,d1
 	cmpi.w	#$280,d1
 	bhi.s	+
-	move.w	#object_display_list_size*4,d0
+	move.w	#priority4,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 +

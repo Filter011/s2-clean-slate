@@ -42,7 +42,7 @@ Obj78_LoadSubObject:
 	move.l	#Obj6B_MapUnc_2800E,mappings(a1)
 	move.w	#ArtTile_ArtNem_CPZStairBlock|palette_line_3,art_tile(a1)
 	move.b	#1<<render_flags.level_fg,render_flags(a1)
-	move.w	#3*$80,priority(a1)
+	move.w	#priority3,priority(a1)
 	move.b	#$10,width_pixels(a1)
 	move.b	subtype(a0),subtype(a1)
 	move.w	d2,x_pos(a1)
@@ -57,8 +57,9 @@ Obj78_LoadSubObject:
 
 ; loc_2926C:
 Obj78_Main:
-	moveq	#7,d0
-	and.b	subtype(a0),d0
+	moveq	#0,d0
+	move.b	subtype(a0),d0
+	andi.w	#7,d0
 	add.w	d0,d0
 	move.w	Obj78_Types(pc,d0.w),d1
 	jsr	Obj78_Types(pc,d1.w)

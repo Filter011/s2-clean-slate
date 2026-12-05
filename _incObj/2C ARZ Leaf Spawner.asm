@@ -31,7 +31,7 @@ Obj2C_Init:
 	move.w	#ArtTile_ArtNem_Powerups|high_priority,art_tile(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#$80,width_pixels(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	move.b	subtype(a0),mapping_frame(a0)
 ; loc_26152:
 Obj2C_Main:
@@ -124,7 +124,7 @@ loc_261EC:
 	move.w	#ArtTile_ArtNem_Leaves|palette_line_3|high_priority,art_tile(a1)
 	move.b	#1<<render_flags.on_screen|1<<render_flags.level_fg,render_flags(a1)
 	move.b	#8,width_pixels(a1)
-	move.w	#1*$80,priority(a1)
+	move.w	#priority1,priority(a1)
 	move.b	#4,objoff_38(a1)
 	move.b	d1,angle(a1)
 

@@ -26,7 +26,7 @@ Obj68_Init:
 	move.w	#ArtTile_ArtNem_MtzSpikeBlock|palette_line_3,art_tile(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#$10,width_pixels(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	jsr	(AllocateObjectAfterCurrent).w
 	bne.s	+
 	move.b	id(a0),id(a1) ; load obj68
@@ -39,7 +39,7 @@ Obj68_Init:
 	move.w	#ArtTile_ArtNem_MtzSpike|palette_line_1,art_tile(a1)
 	ori.b	#1<<render_flags.level_fg,render_flags(a1)
 	move.b	#$10,width_pixels(a1)
-	move.w	#4*$80,priority(a1)
+	move.w	#priority4,priority(a1)
 	move.w	(Level_frame_counter).w,d0
 	lsr.w	#6,d0
 	move.w	d0,d1

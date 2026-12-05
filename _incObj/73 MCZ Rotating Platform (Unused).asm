@@ -22,7 +22,7 @@ Obj73_Init:
 	move.l	#Obj73_MapUnc_28B9C,mappings(a0)
 	move.w	#ArtTile_ArtNem_Ring|palette_line_1,art_tile(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	move.b	#8,width_pixels(a0)
 	move.w	x_pos(a0),objoff_3A(a0)
 	move.w	y_pos(a0),objoff_38(a0)

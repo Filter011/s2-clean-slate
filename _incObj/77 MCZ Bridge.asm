@@ -20,6 +20,7 @@ Obj77_Init:
 	move.w	#ArtTile_ArtNem_MCZGateLog|palette_line_3,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#$80,width_pixels(a0)
+	move.w	#priority0,priority(a0)
 ; loc_28FBC:
 Obj77_Main:
 	tst.b	objoff_34(a0)

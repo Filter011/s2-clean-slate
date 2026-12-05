@@ -11,7 +11,7 @@ Obj81:
 	jmp	Obj81_Index(pc,d1.w)
 ; ===========================================================================
 +
-	move.w	#object_display_list_size*5,d0
+	move.w	#priority5,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 ; off_2A020:
@@ -26,7 +26,7 @@ Obj81_Init:
 	move.l	#Obj81_MapUnc_2A24E,mappings(a0)
 	move.w	#ArtTile_ArtNem_MCZGateLog|palette_line_3,art_tile(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#5*$80,priority(a0)
+	move.w	#priority5,priority(a0)
 	move.b	#8,width_pixels(a0)
 	ori.b	#1<<status.npc.no_balancing,status(a0)
 	move.w	x_pos(a0),objoff_30(a0)

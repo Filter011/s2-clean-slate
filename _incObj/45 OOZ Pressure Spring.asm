@@ -27,7 +27,7 @@ Obj45_Init:
 	move.w	#ArtTile_ArtNem_PushSpring|palette_line_2,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#16,width_pixels(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	move.b	subtype(a0),d0
 	lsr.w	#3,d0
 	andi.w	#2,d0

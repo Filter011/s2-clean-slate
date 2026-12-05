@@ -21,7 +21,7 @@ Obj83:
 	jmp	Obj83_Index(pc,d1.w)
 ; ===========================================================================
 .isMultispriteObject:
-	move.w	#object_display_list_size*5,d0
+	move.w	#priority5,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 ; off_2A51C:
@@ -36,7 +36,7 @@ Obj83_Init:
 	move.l	#Obj15_Obj83_MapUnc_1021E,mappings(a0)
 	move.w	#ArtTile_ArtKos_LevelArt,art_tile(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	move.b	#$20,width_pixels(a0)
 	move.w	x_pos(a0),Obj83_initial_x_pos(a0)
 	move.w	y_pos(a0),Obj83_initial_y_pos(a0)
@@ -98,7 +98,7 @@ Obj83_LoadSubObject:
 	move.l	mappings(a0),mappings(a1)
 	move.w	art_tile(a0),art_tile(a1)
 	move.b	#1<<render_flags.level_fg,render_flags(a1)
-	move.w	#4*$80,priority(a1)
+	move.w	#priority4,priority(a1)
 	move.b	#$20,width_pixels(a1)
 	move.w	x_pos(a0),Obj83_initial_x_pos(a1)
 	move.w	y_pos(a0),Obj83_initial_y_pos(a1)

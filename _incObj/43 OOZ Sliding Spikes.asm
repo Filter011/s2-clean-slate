@@ -52,7 +52,7 @@ loc_23EA8:
 	move.l	#Obj43_MapUnc_23FE0,mappings(a1)
 	move.w	art_tile(a0),art_tile(a1)
 	move.b	#1<<render_flags.level_fg,render_flags(a1)
-	move.w	#4*$80,priority(a1)
+	move.w	#priority4,priority(a1)
 	move.b	#$18,width_pixels(a1)
 	move.b	#$A5,collision_flags(a1)
 	move.w	x_pos(a1),objoff_30(a1)

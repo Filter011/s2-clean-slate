@@ -35,7 +35,7 @@ Obj7B_Init:
 	move.w	#ArtTile_ArtNem_CPZTubeSpring,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#$10,width_pixels(a0)
-	move.w	#1*$80,priority(a0)
+	move.w	#priority1,priority(a0)
 	move.b	subtype(a0),d0
 	andi.w	#2,d0
 	move.w	Obj7B_Strengths(pc,d0.w),objoff_30(a0)

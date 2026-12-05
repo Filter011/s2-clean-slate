@@ -156,7 +156,7 @@ Obj55_Main_End:
 	lea	Ani_obj55(pc),a1
 	bsr.w	AnimateBoss
 	bsr.w	Obj55_AlignSprites
-	move.w	#object_display_list_size*3,d0
+	move.w	#priority3,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 ; loc_33174:
@@ -192,13 +192,13 @@ Obj55_Main_Defeated:
 	cmpi.w	#$1E,(Boss_Countdown).w		; has boss waited for a certain ammount of time?
 	bhs.s	Obj55_Explode			; if not, branch
 	move.b	#$B,mainspr_mapframe(a0)	; use defeated animation
-	move.w	#object_display_list_size*3,d0
+	move.w	#priority3,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 ; loc_331C2:
 Obj55_Explode:
 	bsr.w	Boss_LoadExplosion
-	move.w	#object_display_list_size*3,d0
+	move.w	#priority3,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 ; loc_331CA:
@@ -226,7 +226,7 @@ Obj55_ChkDelete:
 Obj55_Defeated_Sink:
 	addq.w	#1,y_pos(a0)
 	bsr.s	Obj55_AlignSprites
-	move.w	#object_display_list_size*3,d0
+	move.w	#priority3,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 
@@ -382,7 +382,7 @@ Obj55_LaserShooter_Lower:
 Obj55_LaserShooter_End:
 	bsr.s	Obj55_LaserShooter_FacePlayer
 	bsr.w	Obj55_LaserShooter_Wind
-	move.w	#object_display_list_size*3,d0
+	move.w	#priority3,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 ; sets the laser shooter's y velocity so that it moves toward its target
@@ -504,7 +504,7 @@ Obj55_SpikeChain_Main:
 ; loc_334E6:
 Obj55_SpikeChain_End:
 	bsr.w	Obj55_SpikeChain_SetAnimFrame
-	move.w	#object_display_list_size*3,d0
+	move.w	#priority3,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 ; loc_334EE:
@@ -580,7 +580,7 @@ Obj55_Laser_Init:
 	move.l	#Obj55_MapUnc_33756,mappings(a0)
 	move.w	#ArtTile_ArtNem_OOZBoss,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	movea.l	Obj55_Wave_parent(a0),a1 ; a1=object
 	move.w	x_pos(a1),x_pos(a0)
 	move.w	y_pos(a1),y_pos(a0)
@@ -656,7 +656,7 @@ Obj55_Laser_CreateWave:
 	move.l	#Obj55_MapUnc_33756,mappings(a1)
 	move.w	#ArtTile_ArtNem_OOZBoss,art_tile(a1)
 	ori.b	#1<<render_flags.level_fg,render_flags(a1)
-	move.w	#2*$80,priority(a1)
+	move.w	#priority2,priority(a1)
 	move.w	#5,Obj55_Wave_delay(a1)
 	move.b	#7,Obj55_Wave_count(a1)
 	move.w	x_vel(a0),x_vel(a1)

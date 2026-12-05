@@ -21,7 +21,7 @@ Obj16_Init:
 	ori.b	#1<<render_flags.level_fg|1<<render_flags.explicit_height,render_flags(a0)
 	move.b	#$20,width_pixels(a0)
 	move.b	#0,mapping_frame(a0)
-	move.w	#1*$80,priority(a0)
+	move.w	#priority1,priority(a0)
 	move.b	#$40,y_radius(a0)
 	moveq	#0,d0
 	move.b	subtype(a0),d0

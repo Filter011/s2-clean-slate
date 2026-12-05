@@ -26,7 +26,7 @@ Obj1B_Init:
 	move.w	#ArtTile_ArtNem_CPZBooster|palette_line_3|high_priority,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#$20,width_pixels(a0)
-	move.w	#1*$80,priority(a0)
+	move.w	#priority1,priority(a0)
 	move.b	subtype(a0),d0
 	andi.w	#2,d0
 	move.w	Obj1B_BoosterSpeeds(pc,d0.w),speedbooster_boostspeed(a0)

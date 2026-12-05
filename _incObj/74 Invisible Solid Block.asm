@@ -19,6 +19,7 @@ Obj74_Init:
 	move.l	#Obj74_MapUnc_20F66,mappings(a0)
 	move.w	#ArtTile_ArtNem_Powerups|high_priority,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
+	move.w	#priority0,priority(a0)
 	move.b	subtype(a0),d0
 	move.b	d0,d1
 	andi.w	#$F0,d0

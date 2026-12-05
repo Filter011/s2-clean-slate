@@ -21,7 +21,7 @@ Obj17_Init:
 	move.l	#Obj17_MapUnc_10452,mappings(a0)
 	move.w	#ArtTile_ArtNem_GHZ_Spiked_Log|palette_line_2,art_tile(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#3*$80,priority(a0)
+	move.w	#priority3,priority(a0)
 	move.b	#8,width_pixels(a0)
 	move.w	y_pos(a0),d2
 	move.w	x_pos(a0),d3
@@ -61,7 +61,7 @@ Obj17_MakeHelix:
 	move.l	mappings(a0),mappings(a1)
 	move.w	#ArtTile_ArtNem_GHZ_Spiked_Log|palette_line_2,art_tile(a1)
 	move.b	#1<<render_flags.level_fg,render_flags(a1)
-	move.w	#3*$80,priority(a1)
+	move.w	#priority3,priority(a1)
 	move.b	#8,width_pixels(a1)
 	move.b	d6,objoff_3E(a1)
 	addq.b	#1,d6

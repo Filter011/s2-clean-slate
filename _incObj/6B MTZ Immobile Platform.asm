@@ -33,7 +33,7 @@ Obj6B_Init:
 	move.w	#ArtTile_ArtNem_CPZStairBlock|palette_line_3,art_tile(a0)
 +
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#3*$80,priority(a0)
+	move.w	#priority3,priority(a0)
 	moveq	#0,d0
 	move.b	subtype(a0),d0
 	lsr.w	#2,d0

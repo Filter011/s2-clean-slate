@@ -87,13 +87,13 @@ Obj89_Init_RaisePillars:
 	ori.b	#1<<render_flags.level_fg,render_flags(a1)
 	move.w	#ArtTile_ArtNem_ARZBoss,art_tile(a1)
 	move.b	#$10,width_pixels(a1)
-	move.w	#4*$80,priority(a1)
+	move.w	#priority4,priority(a1)
 	move.w	#$2A50,x_pos(a1)
 	move.w	#$510,y_pos(a1)
 	addq.b	#4,boss_subtype(a1)	; => Obj89_Pillar
 	move.l	a0,obj89_pillar_parent(a1)
 	move.b	#0,mapping_frame(a1)
-	move.w	#2*$80,priority(a1)
+	move.w	#priority2,priority(a1)
 	move.b	#$20,y_radius(a1)
 	movea.l	a1,a2				; save first pillar's address
 	jsr	(AllocateObjectAfterCurrent).w
@@ -164,7 +164,7 @@ Obj89_Main_Sub0:
 Obj89_Main_Sub0_Standard:
 	lea	Ani_obj89_b(pc),a1
 	bsr.w	AnimateBoss
-	move.w	#object_display_list_size*2,d0
+	move.w	#priority2,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 ; loc_3067A:
@@ -192,7 +192,7 @@ Obj89_Main_Sub2_AtTarget:
 Obj89_Main_Sub2_Standard:
 	lea	Ani_obj89_b(pc),a1
 	bsr.w	AnimateBoss
-	move.w	#object_display_list_size*2,d0
+	move.w	#priority2,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 ; loc_306B8:
@@ -216,7 +216,7 @@ Obj89_Main_Sub4:
 Obj89_Main_Sub4_Standard:
 	lea	Ani_obj89_b(pc),a1
 	bsr.w	AnimateBoss
-	move.w	#object_display_list_size*2,d0
+	move.w	#priority2,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 ; loc_30706:
@@ -246,7 +246,7 @@ Obj89_Main_Sub6_Standard:
 	bsr.w	Obj89_Main_AlignParts
 	lea	Ani_obj89_b(pc),a1
 	bsr.w	AnimateBoss
-	move.w	#object_display_list_size*2,d0
+	move.w	#priority2,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 ; loc_3075C:
@@ -397,7 +397,7 @@ Obj89_Main_Sub8_Standard:
 	lea	Ani_obj89_b(pc),a1
 	bsr.w	AnimateBoss
 	bsr.w	Obj89_Main_AlignParts
-	move.w	#object_display_list_size*2,d0
+	move.w	#priority2,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 ; loc_308F4:
@@ -443,7 +443,7 @@ Obj89_Main_SubA_Standard:
 	lea	Ani_obj89_b(pc),a1
 	bsr.w	AnimateBoss
 	bsr.w	Obj89_Main_AlignParts
-	move.w	#object_display_list_size*2,d0
+	move.w	#priority2,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 ; loc_3095C:
@@ -469,7 +469,7 @@ Obj89_Main_SubC_Standard:
 	lea	Ani_obj89_b(pc),a1
 	bsr.w	AnimateBoss
 	bsr.w	Obj89_Main_AlignParts
-	move.w	#object_display_list_size*2,d0
+	move.w	#priority2,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 
@@ -714,7 +714,7 @@ Obj89_Arrow_Init:
 	move.w	#ArtTile_ArtNem_ARZBoss,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#-$70,mainspr_width(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	addq.b	#2,obj89_arrow_routine(a0)	; => Obj89_Arrow_Sub2
 	movea.l	obj89_arrow_parent2(a0),a1 ; a1=object
 	move.w	x_pos(a1),x_pos(a0)		; align with parent object

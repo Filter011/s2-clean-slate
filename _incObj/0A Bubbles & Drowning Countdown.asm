@@ -44,7 +44,7 @@ Obj0A_Init:
 	move.w	#ArtTile_ArtNem_BigBubbles|high_priority,art_tile(a0)
 	move.b	#1<<render_flags.on_screen|1<<render_flags.level_fg,render_flags(a0)
 	move.b	#16,width_pixels(a0)
-	move.w	#1*$80,priority(a0)
+	move.w	#priority1,priority(a0)
 	move.b	subtype(a0),d0
 	bpl.s	loc_1D388
 	addq.b	#8,routine(a0) ; Obj0A_Countdown

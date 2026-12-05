@@ -29,7 +29,7 @@ Obj67_Init:
 	move.w	#ArtTile_ArtNem_MtzSpinTubeFlash|palette_line_3,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#$10,width_pixels(a0)
-	move.w	#5*$80,priority(a0)
+	move.w	#priority5,priority(a0)
 ; loc_271AC:
 Obj67_Main:
 	lea	(MainCharacter).w,a1 ; a1=character

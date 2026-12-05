@@ -30,7 +30,7 @@ Obj27_Init:
 	move.l	#Obj27_MapUnc_21120,mappings(a0)
 	move.w	#ArtTile_ArtNem_Explosion,art_tile(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#1*$80,priority(a0)
+	move.w	#priority1,priority(a0)
 	moveq	#0,d0
 	move.b	d0,collision_flags(a0)
 	move.b	#$C,width_pixels(a0)

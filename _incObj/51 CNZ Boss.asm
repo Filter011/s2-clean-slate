@@ -225,7 +225,7 @@ loc_31C08:
 	bsr.w	loc_31C92
 	lea	Ani_obj51(pc),a1
 	bsr.w	AnimateBoss
-	move.w	#object_display_list_size*3,d0
+	move.w	#priority3,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 
@@ -359,7 +359,7 @@ loc_31DB8:
 	move.w	(Boss_Y_pos).w,y_pos(a0)
 	move.w	(Boss_X_pos).w,x_pos(a0)
 	bsr.w	loc_31E76
-	move.w	#object_display_list_size*3,d0
+	move.w	#priority3,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 
@@ -402,7 +402,7 @@ loc_31E0E:
 	move.w	(Boss_Y_pos).w,y_pos(a0)
 	move.w	(Boss_X_pos).w,x_pos(a0)
 	bsr.w	loc_31E76
-	move.w	#object_display_list_size*3,d0
+	move.w	#priority3,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 
@@ -427,7 +427,7 @@ loc_31E4A:
 	bsr.w	loc_31E76
 	lea	Ani_obj51(pc),a1
 	bsr.w	AnimateBoss
-	move.w	#object_display_list_size*3,d0
+	move.w	#priority3,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 
@@ -521,7 +521,7 @@ loc_31F48:
 	move.l	#Obj51_MapUnc_320EA,mappings(a0)
 	move.w	#ArtTile_ArtNem_CNZBoss_Fudge,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#7*$80,priority(a0)
+	move.w	#priority7,priority(a0)
 	addq.b	#2,routine_secondary(a0)
 	movea.l	objoff_34(a0),a1 ; a1=object
 	move.w	x_pos(a1),x_pos(a0)

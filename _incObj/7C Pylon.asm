@@ -19,7 +19,7 @@ Obj7C_Init:
 	move.l	#Obj7C_MapUnc_2103C,mappings(a0)
 	move.w	#ArtTile_ArtNem_CPZMetalThings|palette_line_2|high_priority,art_tile(a0)
 	move.b	#$10,width_pixels(a0)
-	move.w	#7*$80,priority(a0)
+	move.w	#priority7,priority(a0)
 	move.b	#0,render_flags(a0)
 
 ; loc_21006:

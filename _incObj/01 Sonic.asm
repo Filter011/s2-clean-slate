@@ -30,7 +30,7 @@ Obj01_Init:
 	move.b	#$13,y_radius(a0) ; this sets Sonic's collision height (2*pixels)
 	move.b	#9,x_radius(a0)
 	move.l	#MapUnc_Sonic,mappings(a0)
-	move.w	#2*$80,priority(a0)
+	move.w	#priority2,priority(a0)
 	move.b	#$18,width_pixels(a0)
 	move.b	#1<<render_flags.on_screen|1<<render_flags.level_fg,render_flags(a0) ; render_flags(Tails) = $80 | initial render_flags(Sonic)
 	move.w	#$600,(Sonic_top_speed).w	; set Sonic's top speed
@@ -1179,7 +1179,7 @@ Sonic_Jump:
 	add.w	d0,y_vel(a0)	; make Sonic jump (in Y)
 	bset	#status.player.in_air,status(a0)
 	bclr	#status.player.pushing,status(a0)
-	addq.l	#4,sp
+	addq.w	#4,sp
 	st.b	jumping(a0)
 	clr.b	stick_to_convex(a0)
 	moveq	#SndID_Jump,d0
@@ -1339,7 +1339,7 @@ Sonic_CheckSpindash:
 	move.b	#AniIDSonAni_Spindash,anim(a0)
 	moveq	#SndID_SpindashRev,d0
 	jsr	(PlaySound).w
-	addq.l	#4,sp
+	addq.w	#4,sp
 	st.b	spindash_flag(a0)
 	clr.w	spindash_counter(a0)
 	cmpi.b	#12,air_left(a0)	; if he's drowning, branch to not make dust
@@ -1634,7 +1634,8 @@ Sonic_DoLevelCollision:
 	move.l	(Secondary_Collision).w,(Collision_addr).w
 +
 	move.b	lrb_solid_bit(a0),d5
-	movem.w	x_vel(a0),d0-d1				; get X/Y speed
+	move.w	x_vel(a0),d0				; get X speed
+	move.w	y_vel(a0),d1				; get Y speed
 	bpl.s	SonAirCol_PosY				; if it's positive, branch
 	cmp.w	d0,d1					; are we moving towards the left?
 	bgt.w	Sonic_HitLeftWall			; if so, branch

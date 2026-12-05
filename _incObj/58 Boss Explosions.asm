@@ -19,7 +19,7 @@ Obj58_Init:
 	move.l	#Obj58_MapUnc_2D50A,mappings(a0)
 	move.w	#ArtTile_ArtNem_FieryExplosion|high_priority,art_tile(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#0,priority(a0)
+	move.w	#priority0,priority(a0)
 	move.b	#0,collision_flags(a0)
 	move.b	#$C,width_pixels(a0)
 	move.b	#7,anim_frame_duration(a0)

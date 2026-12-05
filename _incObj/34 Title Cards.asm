@@ -46,6 +46,7 @@ Obj34_Init:
 	move.w	(a2)+,titlecard_x_target(a1)
 	move.w	(a2)+,y_pixel(a1)
 	move.b	#0,render_flags(a1)
+	move.w	#priority0,priority(a1)
 	lea	next_object(a1),a1 ; a1=object
 	dbf	d1,-
 

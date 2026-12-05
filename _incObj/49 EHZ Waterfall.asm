@@ -20,7 +20,7 @@ Obj49_Init:
 	move.w	#ArtTile_ArtNem_Waterfall|palette_line_1,art_tile(a0)
 	move.b	#1<<render_flags.level_fg|1<<render_flags.explicit_height,render_flags(a0)
 	move.b	#$20,width_pixels(a0)
-	move.w	#0,priority(a0)
+	move.w	#priority0,priority(a0)
 	move.b	#$80,y_radius(a0)
 ; loc_20BEA:
 Obj49_ChkDel:

@@ -27,7 +27,7 @@ Obj76_Init:
 	move.l	#Obj76_MapUnc_28F3A,mappings(a0)
 	move.w	#ArtTile_ArtKos_LevelArt,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	moveq	#0,d0
 	move.b	subtype(a0),d0	; this is always 0 in the original layouts...
 	lsr.w	#2,d0

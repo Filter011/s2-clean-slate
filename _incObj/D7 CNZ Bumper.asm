@@ -20,7 +20,7 @@ ObjD7_Init:
 	move.w	#ArtTile_ArtNem_CNZHexBumper|palette_line_2,art_tile(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#$10,width_pixels(a0)
-	move.w	#1*$80,priority(a0)
+	move.w	#priority1,priority(a0)
 	move.b	#$CA,collision_flags(a0)
 	btst	#status.npc.x_flip,status(a0)
 	beq.s	+

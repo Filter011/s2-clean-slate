@@ -65,7 +65,7 @@ RunObjectDisplayOnly:
 	pea	+(pc)	; This is an optimisation to avoid the need for extra branches: it makes it so '+' will be executed after 'DisplaySprite' or 'DisplaySprite3' return.
 	btst	#render_flags.multi_sprite,render_flags(a0)	; Is this a multi-sprite object?
 	beq.w	DisplaySprite					; If not, display using the object's 'priority' value.
-	move.w	#object_display_list_size*4,d0			; If so, display using a hardcoded priority of 4.
+	move.w	#priority4,d0			; If so, display using a hardcoded priority of 4.
 	bra.w	DisplaySprite3
 +
 	lea	next_object(a0),a0 ; load 0bj address

@@ -22,7 +22,7 @@ Obj86_Init:
 	move.w	#ArtTile_ArtNem_CNZFlipper|palette_line_2,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#$18,width_pixels(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	tst.b	subtype(a0)
 	beq.s	Obj86_UpwardsType
 	addq.b	#2,routine(a0)

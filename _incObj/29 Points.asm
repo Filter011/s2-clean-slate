@@ -19,7 +19,7 @@ Obj29_Init:
 	move.l	#Obj29_MapUnc_11ED0,mappings(a0)
 	move.w	#ArtTile_ArtNem_Numbers|high_priority,art_tile(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#1*$80,priority(a0)
+	move.w	#priority1,priority(a0)
 	move.b	#8,width_pixels(a0)
 	move.w	#-$300,y_vel(a0)	; set initial speed (upwards)
 

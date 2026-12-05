@@ -22,7 +22,7 @@ Obj03_Init:
 	move.w	#ArtTile_ArtNem_Ring|palette_line_1,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#$10,width_pixels(a0)
-	move.w	#5*$80,priority(a0)
+	move.w	#priority5,priority(a0)
 	move.b	subtype(a0),d0
 	subq.b	#4,d0
 	bcc.s	Obj03_Init_CheckX

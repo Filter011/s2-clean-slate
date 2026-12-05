@@ -20,12 +20,12 @@ Obj12_Init:
 	move.w	#ArtTile_ArtNem_HPZ_Emerald|palette_line_3,art_tile(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#$20,width_pixels(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 ; loc_20356:
 Obj12_Main:
 	moveq	#$20,d1
 	moveq	#$10,d2
-	moveq	#$10,d3
+	moveq	#$11,d3
 	move.w	x_pos(a0),d4
 	jsr	(SolidObject).l
 	moveq	#-$80,d0

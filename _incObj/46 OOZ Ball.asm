@@ -31,7 +31,7 @@ Obj46_Init:
 	move.l	#Obj46_MapUnc_24C52,mappings(a0)
 	move.w	#ArtTile_ArtNem_BallThing|palette_line_3,art_tile(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#3*$80,priority(a0)
+	move.w	#priority3,priority(a0)
 	move.w	x_pos(a0),objoff_34(a0)
 	move.w	y_pos(a0),objoff_36(a0)
 	move.b	#$10,width_pixels(a0)
@@ -51,7 +51,7 @@ Obj46_Init:
 	move.w	#ArtTile_ArtNem_PushSpring|palette_line_2,art_tile(a1)
 	ori.b	#1<<render_flags.level_fg,render_flags(a1)
 	move.b	#$10,width_pixels(a1)
-	move.w	#4*$80,priority(a1)
+	move.w	#priority4,priority(a1)
 	move.b	#9,mapping_frame(a1)
 	move.l	a0,objoff_3C(a1)
 +

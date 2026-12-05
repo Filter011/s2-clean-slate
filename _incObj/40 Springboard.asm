@@ -30,7 +30,7 @@ Obj40_Init:
 	move.w	#ArtTile_ArtNem_LeverSpring,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#$1C,width_pixels(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	bset	#status.npc.no_balancing,status(a0)
 	move.b	subtype(a0),d0
 	andi.w	#2,d0		; there is enough data for this to be capped at 4

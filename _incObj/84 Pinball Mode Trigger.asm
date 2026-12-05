@@ -23,7 +23,7 @@ Obj84_Init:
 	move.w	#ArtTile_ArtNem_Ring,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#$10,width_pixels(a0)
-	move.w	#5*$80,priority(a0)
+	move.w	#priority5,priority(a0)
 	move.b	subtype(a0),d0
 	btst	#2,d0
 	beq.s	Obj84_Init_CheckX

@@ -637,7 +637,7 @@ ObjC5_LaserIndex: offsetTable
 ObjC5_LaserInit:
 	addq.b	#2,routine_secondary(a0)
 	move.b	#$D,mapping_frame(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	move.b	#0,collision_flags(a0)
 	addi.w	#$10,y_pos(a0)
 	move.b	#$C,anim_frame(a0)

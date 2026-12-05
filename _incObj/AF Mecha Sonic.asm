@@ -472,7 +472,7 @@ loc_39BEA:
 	bsr.w	LoadSubObject
 	move.b	#8,width_pixels(a0)
 	move.b	#$B,mapping_frame(a0)
-	move.w	#3*$80,priority(a0)
+	move.w	#priority3,priority(a0)
 	rts
 ; ===========================================================================
 

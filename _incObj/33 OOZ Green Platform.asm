@@ -20,7 +20,7 @@ Obj33_Init:
 	move.l	#Obj33_MapUnc_23DDC,mappings(a0)
 	move.w	#ArtTile_ArtNem_BurnerLid|palette_line_3,art_tile(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#3*$80,priority(a0)
+	move.w	#priority3,priority(a0)
 	move.b	#$18,width_pixels(a0)
 	move.w	y_pos(a0),objoff_30(a0)
 	addq.b	#2,routine_secondary(a0)
@@ -39,7 +39,7 @@ Obj33_Init:
 	move.l	#Obj33_MapUnc_23DF0,mappings(a1)
 	move.w	#ArtTile_ArtNem_OOZBurn|palette_line_3,art_tile(a1)
 	move.b	#1<<render_flags.level_fg,render_flags(a1)
-	move.w	#4*$80,priority(a1)
+	move.w	#priority4,priority(a1)
 	move.b	#$10,width_pixels(a1)
 	move.l	a0,objoff_3C(a1)
 ; loc_23B90:

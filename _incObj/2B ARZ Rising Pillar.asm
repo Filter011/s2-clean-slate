@@ -22,7 +22,7 @@ Obj2B_Init:
 	ori.b	#1<<render_flags.level_fg|1<<render_flags.explicit_height,render_flags(a0)
 	move.b	#$1C,width_pixels(a0)
 	move.b	#$20,y_radius(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 ; loc_25A9C:
 Obj2B_Main:
 	move.w	x_pos(a0),-(sp)

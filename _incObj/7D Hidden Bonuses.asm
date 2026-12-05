@@ -37,7 +37,7 @@ Obj7D_Init:
 	move.l	#Obj7D_MapUnc_1F6FE,mappings(a0)
 	move.w	#ArtTile_ArtNem_EndPoints|high_priority,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#0,priority(a0)
+	move.w	#priority0,priority(a0)
 	move.b	#$10,width_pixels(a0)
 	move.b	subtype(a0),mapping_frame(a0)
 	move.w	#$77,objoff_30(a0)

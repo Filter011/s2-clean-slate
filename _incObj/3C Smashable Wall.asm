@@ -21,14 +21,14 @@ Obj3C_Init:
 	move.w	#ArtTile_ArtNem_BreakWall|palette_line_2,art_tile(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#$10,width_pixels(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	move.b	subtype(a0),mapping_frame(a0)
 ; loc_15D8A:
 Obj3C_Main:
 	move.w	(MainCharacter+x_vel).w,objoff_30(a0)
 	moveq	#$1B,d1
 	moveq	#$20,d2
-	moveq	#$20,d3
+	moveq	#$21,d3
 	move.w	x_pos(a0),d4
 	bsr.w	SolidObject
 	btst	#status.npc.p1_pushing,status(a0)

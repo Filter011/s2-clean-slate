@@ -40,7 +40,7 @@ Obj36_Init:
 	move.l	#Obj36_MapUnc_15B68,mappings(a0)
 	move.w	#ArtTile_ArtNem_Spikes|palette_line_1,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	move.b	subtype(a0),d0
 	andi.b	#$F,subtype(a0)		; lower 4 bits determine behavior, upper bits need to be removed
 	andi.w	#$F0,d0

@@ -59,7 +59,7 @@ Obj4B_Init:
 	move.b	#$10,width_pixels(a0)
 	move.b	#$10,y_radius(a0)
 	move.b	#$18,x_radius(a0)
-	move.w	#3*$80,priority(a0)
+	move.w	#priority3,priority(a0)
 	addq.b	#2,routine(a0)	; => Obj4B_Main
 
 	; load exhaust flame object
@@ -70,7 +70,7 @@ Obj4B_Init:
 	move.b	#4,routine(a1)	; => Obj4B_Flame
 	move.l	#Obj4B_MapUnc_2D2EA,mappings(a1)
 	move.w	#ArtTile_ArtNem_Buzzer,art_tile(a1)
-	move.w	#4*$80,priority(a1)
+	move.w	#priority4,priority(a1)
 	move.b	#$10,width_pixels(a1)
 	move.b	status(a0),status(a1)
 	move.b	render_flags(a0),render_flags(a1)
@@ -194,7 +194,7 @@ Obj4B_ShootProjectile:
 	move.b	#6,routine(a1)	; => Obj4B_Projectile
 	move.l	#Obj4B_MapUnc_2D2EA,mappings(a1)
 	move.w	#ArtTile_ArtNem_Buzzer,art_tile(a1)
-	move.w	#4*$80,priority(a1)
+	move.w	#priority4,priority(a1)
 	move.b	#$98,collision_flags(a1)
 	move.b	#$10,width_pixels(a1)
 	move.b	status(a0),status(a1)

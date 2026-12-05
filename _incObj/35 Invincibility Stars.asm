@@ -89,7 +89,7 @@ loc_1DA44:
 
 loc_1DA74:
 	add.b	d0,objoff_34(a0)
-	move.w	#object_display_list_size*1,d0
+	move.w	#priority1,d0
 	jmp	(DisplaySprite3).w
 
 .delete:
@@ -162,7 +162,7 @@ loc_1DAE4:
 
 loc_1DB20:
 	add.b	d0,objoff_34(a0)
-	move.w	#object_display_list_size*1,d0
+	move.w	#priority1,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 

@@ -34,7 +34,7 @@ Obj65_Init:
 	move.l	#Obj65_Obj6A_Obj6B_MapUnc_26EC8,mappings(a0)
 	move.w	#ArtTile_ArtKos_LevelArt|palette_line_3,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	moveq	#0,d0
 	move.b	subtype(a0),d0
 	lsr.w	#2,d0
@@ -89,7 +89,7 @@ loc_26B6E:
 	move.w	#ArtTile_ArtNem_MtzCog|palette_line_3,art_tile(a1)
 	ori.b	#1<<render_flags.level_fg,render_flags(a1)
 	move.b	#$10,width_pixels(a1)
-	move.w	#4*$80,priority(a1)
+	move.w	#priority4,priority(a1)
 	move.l	a0,objoff_3C(a1)
 
 loc_26C04:

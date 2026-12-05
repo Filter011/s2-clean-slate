@@ -43,7 +43,7 @@ Obj56_Init:
 	move.w	#$426,y_pos(a0)
 	move.b	#$20,width_pixels(a0)
 	move.b	#$14,y_radius(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	move.b	#$F,collision_flags(a0)
 	move.b	#8,collision_property(a0)	; hitcount
 	addq.b	#2,routine(a0)
@@ -59,7 +59,7 @@ Obj56_Init:
 	move.w	#ArtTile_ArtNem_Eggpod_1,art_tile(a1)
 	move.b	#1<<render_flags.level_fg,render_flags(a1)
 	move.b	#$20,width_pixels(a1)
-	move.w	#4*$80,priority(a1)
+	move.w	#priority4,priority(a1)
 	move.l	x_pos(a0),x_pos(a1)
 	move.l	y_pos(a0),y_pos(a1)
 	move.b	#$E,routine(a1)
@@ -76,7 +76,7 @@ Obj56_Init:
 	move.b	#1<<render_flags.level_fg,render_flags(a1)
 	move.b	#$30,width_pixels(a1)
 	move.b	#$10,y_radius(a1)
-	move.w	#3*$80,priority(a1)
+	move.w	#priority3,priority(a1)
 	move.w	#$2AF0,x_pos(a1)
 	move.l	y_pos(a0),y_pos(a1)
 	move.b	#6,routine(a1)
@@ -94,7 +94,7 @@ Obj56_Init:
 	move.w	#ArtTile_ArtNem_EggChoppers|palette_line_1,art_tile(a1)
 	move.b	#1<<render_flags.level_fg,render_flags(a1)
 	move.b	#$40,width_pixels(a1)
-	move.w	#3*$80,priority(a1)
+	move.w	#priority3,priority(a1)
 	move.l	x_pos(a0),x_pos(a1)
 	move.l	y_pos(a0),y_pos(a1)
 	move.w	#$1E,objoff_2A(a1)
@@ -113,7 +113,7 @@ loc_2F098:
 	move.w	#ArtTile_ArtNem_EHZBoss|palette_line_1,art_tile(a1)
 	move.b	#1<<render_flags.level_fg,render_flags(a1)
 	move.b	#$10,width_pixels(a1)
-	move.w	#2*$80,priority(a1)
+	move.w	#priority2,priority(a1)
 	move.b	#$10,y_radius(a1)
 	move.b	#$10,x_radius(a1)
 	move.w	#$2AF0,x_pos(a1)
@@ -135,7 +135,7 @@ loc_2F098:
 	move.w	#ArtTile_ArtNem_EHZBoss|palette_line_1,art_tile(a1)
 	move.b	#1<<render_flags.level_fg,render_flags(a1)
 	move.b	#$10,width_pixels(a1)
-	move.w	#2*$80,priority(a1)
+	move.w	#priority2,priority(a1)
 	move.b	#$10,y_radius(a1)
 	move.b	#$10,x_radius(a1)
 	move.w	#$2AF0,x_pos(a1)
@@ -157,7 +157,7 @@ loc_2F098:
 	move.w	#ArtTile_ArtNem_EHZBoss|palette_line_1,art_tile(a1)
 	move.b	#1<<render_flags.level_fg,render_flags(a1)
 	move.b	#$10,width_pixels(a1)
-	move.w	#3*$80,priority(a1)
+	move.w	#priority3,priority(a1)
 	move.b	#$10,y_radius(a1)
 	move.b	#$10,x_radius(a1)
 	move.w	#$2AF0,x_pos(a1)
@@ -179,7 +179,7 @@ loc_2F098:
 	move.w	#ArtTile_ArtNem_EHZBoss|palette_line_1,art_tile(a1)
 	move.b	#1<<render_flags.level_fg,render_flags(a1)
 	move.b	#$20,width_pixels(a1)
-	move.w	#2*$80,priority(a1)
+	move.w	#priority2,priority(a1)
 	move.w	#$2AF0,x_pos(a1)
 	move.l	y_pos(a0),y_pos(a1)
 	addi.w	#-$36,x_pos(a1)
@@ -326,7 +326,7 @@ loc_2F3A2:	; Obj56_VehicleMain_SubA_0:
 	move.w	#ArtTile_ArtNem_EggChoppers|palette_line_1,art_tile(a1)
 	move.b	#1<<render_flags.level_fg,render_flags(a1)
 	move.b	#$20,width_pixels(a1)
-	move.w	#3*$80,priority(a1)
+	move.w	#priority3,priority(a1)
 	move.l	x_pos(a0),x_pos(a1)
 	move.l	y_pos(a0),y_pos(a1)
 	addi.w	#$C,y_pos(a1)
@@ -504,7 +504,7 @@ loc_2F5C6:	; Obj56_Propeller_Sub2
 	bpl.s	loc_2F5E8
 	cmpi.w	#-$10,objoff_2A(a0)
 	ble.w	JmpTo52_DeleteObject
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	addq.w	#1,y_pos(a0)	; move down
 	jmp	(DisplaySprite).w
 ; ---------------------------------------------------------------------------
@@ -628,7 +628,7 @@ loc_2F714:	; Obj56_Wheel_Sub2:
 	btst	#1,objoff_2D(a1)
 	beq.w	JmpTo35_DisplaySprite	; boss not moving yet (inactive)
 	addq.b	#2,routine_secondary(a0)
-	cmpi.w	#2*$80,priority(a0)
+	cmpi.w	#priority2,priority(a0)
 	bne.s	BranchTo_JmpTo35_DisplaySprite
 	move.w	y_pos(a0),d0
 	movea.l	objoff_34(a0),a1 ; parent address (vehicle)
@@ -658,7 +658,7 @@ loc_2F768:
 
 loc_2F77E:
 	move.w	#$100,y_vel(a0)
-	cmpi.w	#2*$80,priority(a0)
+	cmpi.w	#priority2,priority(a0)
 	bne.s	loc_2F798
 	move.w	y_pos(a0),d0
 	movea.l	objoff_34(a0),a1 ; parent address (vehicle)
@@ -676,7 +676,7 @@ loc_2F7A6:	; Obj56_Wheel_Sub6:
 	addq.b	#2,routine_secondary(a0)	; Sub8
 	move.w	#$A,objoff_2A(a0)
 	move.w	#-$300,y_vel(a0)	; first bounce higher
-	cmpi.w	#2*$80,priority(a0)
+	cmpi.w	#priority2,priority(a0)
 	beq.w	JmpTo35_DisplaySprite
 	neg.w	x_vel(a0)	; into other direction
 	jmp	(DisplaySprite).w

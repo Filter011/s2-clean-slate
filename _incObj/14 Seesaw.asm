@@ -25,7 +25,7 @@ Obj14_Init:
 	move.l	#Obj14_MapUnc_21CF0,mappings(a0)
 	move.w	#ArtTile_ArtNem_HtzSeeSaw,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	move.b	#$30,width_pixels(a0)
 	move.w	x_pos(a0),objoff_30(a0)
 	tst.b	subtype(a0)
@@ -157,7 +157,7 @@ Obj14_Ball_Init:
 	move.l	#Obj14_MapUnc_21D7C,mappings(a0)
 	move.w	#ArtTile_ArtNem_Sol,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	move.b	#$8B,collision_flags(a0)
 	move.b	#$C,width_pixels(a0)
 	move.w	x_pos(a0),objoff_30(a0) ; save seesaw x position

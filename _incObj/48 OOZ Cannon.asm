@@ -53,7 +53,7 @@ Obj48_Init:
 +
 	move.b	objoff_3F(a0),mapping_frame(a0)
 	move.b	#$28,width_pixels(a0)
-	move.w	#1*$80,priority(a0)
+	move.w	#priority1,priority(a0)
 ; loc_252C6:
 Obj48_Main:
 	lea	(MainCharacter).w,a1 ; a1=character

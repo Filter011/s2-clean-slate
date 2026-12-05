@@ -18,7 +18,7 @@ ObjD9_Init:
 	addq.b	#2,routine(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#$18,width_pixels(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 ; loc_2C954:
 ObjD9_Main:
 	lea	objoff_30(a0),a2

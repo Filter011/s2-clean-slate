@@ -219,7 +219,7 @@ zoneTableEnd macro
 subObjData macro mappings,vram,renderflags,priority,width,collision
 	dc.l mappings
 	dc.w vram
-	dc.w priority*$80
+	dc.w Object_Display_Lists|priority<<7
 	dc.b renderflags
 	dc.b width
 	dc.b collision

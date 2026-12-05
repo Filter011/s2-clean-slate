@@ -320,7 +320,7 @@ loc_38296:
 	move.b	#ObjID_ShellcrackerClaw,id(a1) ; load objA0
 	move.b	#$26,subtype(a1) ; <== ObjA0_SubObjData
 	move.b	#5,mapping_frame(a1)
-	move.w	#4*$80,priority(a1)
+	move.w	#priority4,priority(a1)
 	move.w	a0,objoff_2C(a1)
 	move.w	d1,objoff_2E(a1)
 	move.w	x_pos(a0),x_pos(a1)

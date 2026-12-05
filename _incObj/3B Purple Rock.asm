@@ -20,12 +20,12 @@ Obj3B_Init:
 	move.w	#ArtTile_ArtNem_GHZ_Purple_Rock|palette_line_3,art_tile(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#$13,width_pixels(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 ; loc_15D02:
 Obj3B_Main:
 	moveq	#$1B,d1
 	moveq	#$10,d2
-	moveq	#$10,d3
+	moveq	#$11,d3
 	move.w	x_pos(a0),d4
 	bsr.w	SolidObject
 	moveq	#-$80,d0

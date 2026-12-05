@@ -31,7 +31,7 @@ Obj09_Init:
 	move.b	#$13,y_radius(a0) ; this sets Knuckles's collision height (2*pixels)
 	move.b	#9,x_radius(a0)
 	move.l	#MapUnc_Knuckles,mappings(a0)
-	move.w	#2*$80,priority(a0)
+	move.w	#priority2,priority(a0)
 	move.b	#$18,width_pixels(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.w	#$600,(Knuckles_top_speed).w	; set Knuckles's top speed
@@ -1899,7 +1899,7 @@ Knuckles_Jump:
 	add.w	d0,y_vel(a0)	; make Knuckles jump (in Y)
 	bset	#status.player.in_air,status(a0)
 	bclr	#status.player.pushing,status(a0)
-	addq.l	#4,sp
+	addq.w	#4,sp
 	st.b	jumping(a0)
 	clr.b	stick_to_convex(a0)
 	moveq	#SndID_Jump,d0
@@ -2097,7 +2097,7 @@ Knuckles_CheckSpindash:
 	move.b	#AniIDKnuxAni_Spindash,anim(a0)
 	moveq	#SndID_SpindashRev,d0
 	jsr	(PlaySound).w
-	addq.l	#4,sp
+	addq.w	#4,sp
 	st.b	spindash_flag(a0)
 	clr.w	spindash_counter(a0)
 	cmpi.b	#12,air_left(a0)	; if he's drowning, branch to not make dust
@@ -2204,7 +2204,7 @@ Knuckles_ChargingSpindash:			; If still charging the dash...
 
 ; loc_1AD78:
 Obj09_Spindash_ResetScr:
-	addq.l	#4,sp
+	addq.w	#4,sp
 	cmpi.w	#(screen_height/2)-16,(Camera_Y_pos_bias).w
 	beq.s	loc_1AD8C_K
 	bhs.s	+
@@ -2227,17 +2227,24 @@ Knuckles_DoLevelCollision2:
 	move.l	(Secondary_Collision).w,(Collision_addr).w
 +
 	move.b	lrb_solid_bit(a0),d5
-	move.w	x_vel(a0),d1
-	move.w	y_vel(a0),d2
-	jsr	(CalcAngle).w
-	subi.b	#$20,d0
-	andi.b	#$C0,d0
-	cmpi.b	#$40,d0
-	beq.w	Knuckles_HitLeftWall_2
-	cmpi.b	#$80,d0
-	beq.w	Knuckles_HitCeilingAndWalls_2
-	cmpi.b	#$C0,d0
-	beq.w	Knuckles_HitRightWall_2
+	move.w	x_vel(a0),d0				; get X speed
+	move.w	y_vel(a0),d1				; get Y speed
+	bpl.s	KnuxAirCol_PosY_2			; if it's positive, branch
+	cmp.w	d0,d1					; are we moving towards the left?
+	bgt.w	Knuckles_HitLeftWall_2			; if so, branch
+	neg.w	d0					; negate for right cheeck
+	cmp.w	d0,d1					; are we moving towards the right?
+	bge.w	Knuckles_HitRightWall_2			; if so, branch
+	bra.w	Knuckles_HitCeilingAndWalls_2		; we are moving upwards
+; ===========================================================================
+
+KnuxAirCol_PosY_2:
+	cmp.w	d0,d1					; are we moving towards the right?
+	blt.w	Knuckles_HitRightWall_2			; if so, branch
+	neg.w	d0					; negate for left check
+	cmp.w	d0,d1					; are we moving towards the left?
+	ble.w	Knuckles_HitLeftWall_2			; if so, branch
+	; otherwise, we know we're falling down (fall-through...)
 	bsr.w	CheckLeftWallDist
 	tst.w	d1
 	bpl.s	+
@@ -2391,7 +2398,8 @@ Knuckles_DoLevelCollision:
 	move.l	(Secondary_Collision).w,(Collision_addr).w
 +
 	move.b	lrb_solid_bit(a0),d5
-	movem.w	x_vel(a0),d0-d1				; get X/Y speed
+	move.w	x_vel(a0),d0				; get X speed
+	move.w	y_vel(a0),d1				; get Y speed
 	bpl.s	KnuxAirCol_PosY				; if it's positive, branch
 	cmp.w	d0,d1					; are we moving towards the left?
 	bgt.w	Knuckles_HitLeftWall			; if so, branch
@@ -2620,13 +2628,14 @@ Knuckles_ResetOnFloor_Part2:
 Knuckles_ResetOnFloor_Part3:
 	bclr	#status.player.in_air,status(a0)
 	bclr	#status.player.pushing,status(a0)
-	move.b	#0,jumping(a0)
-	move.w	#0,(Chain_Bonus_counter).w
-	move.b	#0,flip_angle(a0)
-	move.b	#0,flip_turned(a0)
-	move.b	#0,flips_remaining(a0)
-	move.b	#0,look_delay_counter(a0)
-	move.b	#0,double_jump_flag(a0)
+	moveq	#0,d0
+	move.b	d0,jumping(a0)
+	move.w	d0,(Chain_Bonus_counter).w
+	move.b	d0,flip_angle(a0)
+	move.b	d0,flip_turned(a0)
+	move.b	d0,flips_remaining(a0)
+	move.b	d0,look_delay_counter(a0)
+	move.b	d0,double_jump_flag(a0)
 	cmpi.b	#AniIDKnuxAni_Glide,anim(a0)
 	bhs.s	+
 	cmpi.b	#AniIDKnuxAni_Hang2,anim(a0)

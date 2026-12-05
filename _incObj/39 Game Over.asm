@@ -30,7 +30,7 @@ Obj39_Init:
 	move.l	#Obj39_MapUnc_14C6C,mappings(a0)
 	move.w	#ArtTile_ArtNem_Game_Over|high_priority,art_tile(a0)
 	move.b	#0,render_flags(a0)
-	move.w	#0,priority(a0)
+	move.w	#priority0,priority(a0)
 ; loc_13FCC:
 Obj39_SlideIn:
 	moveq	#16,d1

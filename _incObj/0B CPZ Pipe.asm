@@ -26,7 +26,7 @@ Obj0B_Init:
 	move.w	#ArtTile_ArtNem_CPZAnimatedBits|palette_line_3|high_priority,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#$10,width_pixels(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	moveq	#0,d0
 	move.b	subtype(a0),d0
 	andi.w	#$F0,d0

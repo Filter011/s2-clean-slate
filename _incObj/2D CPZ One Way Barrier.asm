@@ -45,7 +45,7 @@ Obj2D_Init:
 	move.b	#8,width_pixels(a0)
 +
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	move.w	y_pos(a0),objoff_32(a0)
 	move.b	subtype(a0),mapping_frame(a0)
 	move.w	x_pos(a0),d2

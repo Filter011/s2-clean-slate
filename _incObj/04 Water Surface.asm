@@ -21,6 +21,7 @@ Obj04_Init:
 	move.w	#ArtTile_ArtNem_WaterSurface|high_priority,art_tile(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#$80,width_pixels(a0)
+	move.w	#priority0,priority(a0)
 	move.w	x_pos(a0),objoff_30(a0)
 	cmpi.b	#aquatic_ruin_zone,(Current_Zone).w
 	bne.s	Obj04_Action

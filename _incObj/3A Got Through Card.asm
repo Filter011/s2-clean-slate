@@ -52,6 +52,7 @@ loc_140CE:
 	move.b	(a2)+,mapping_frame(a1)
 	move.l	#MapUnc_EOLTitleCards,mappings(a1)
 	move.b	#0,render_flags(a1)
+	move.w	#priority0,priority(a1)
 	lea	next_object(a1),a1 ; a1=object
 	dbf	d1,loc_140BC
 

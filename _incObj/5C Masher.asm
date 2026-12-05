@@ -22,7 +22,7 @@ Obj5C_Init:
 	move.l	#Obj5C_MapUnc_2D442,mappings(a0)
 	move.w	#ArtTile_ArtNem_Masher,art_tile(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	move.b	#9,collision_flags(a0)
 	move.b	#$10,width_pixels(a0)
 	move.w	#-$400,y_vel(a0)

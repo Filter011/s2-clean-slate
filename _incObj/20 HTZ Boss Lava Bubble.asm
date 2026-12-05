@@ -26,7 +26,7 @@ Obj20_Init:
 	move.l	#Obj20_MapUnc_23254,mappings(a0)
 	move.w	#ArtTile_ArtNem_HtzFireball2|high_priority,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#3*$80,priority(a0)
+	move.w	#priority3,priority(a0)
 	move.b	#8,width_pixels(a0)
 	move.w	y_pos(a0),objoff_30(a0)
 	moveq	#0,d0
@@ -82,7 +82,7 @@ loc_230C2:
 	move.l	mappings(a0),mappings(a1)
 	move.w	art_tile(a0),art_tile(a1)
 	ori.b	#1<<render_flags.level_fg,render_flags(a1)
-	move.w	#3*$80,priority(a1)
+	move.w	#priority3,priority(a1)
 	move.b	#8,width_pixels(a1)
 	move.b	#$8B,collision_flags(a1)
 	move.w	y_pos(a1),objoff_30(a1)

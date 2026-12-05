@@ -21,7 +21,7 @@ Obj23_Init:
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#$10,width_pixels(a0)
 	move.b	#$20,y_radius(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	jsr	(AllocateObjectAfterCurrent).w
 	bne.s	Obj23_Main
 	move.b	id(a0),id(a1) ; load obj23
@@ -36,7 +36,7 @@ Obj23_Init:
 	move.b	render_flags(a0),render_flags(a1)
 	move.b	#$10,width_pixels(a1)
 	move.b	#$10,y_radius(a1)
-	move.w	#4*$80,priority(a1)
+	move.w	#priority4,priority(a1)
 	move.b	#1,mapping_frame(a1)
 ; loc_25922:
 Obj23_Main:

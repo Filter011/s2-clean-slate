@@ -21,7 +21,7 @@ Obj42_Init:
 	move.w	#ArtTile_ArtKos_LevelArt|palette_line_3,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#$10,width_pixels(a0)
-	move.w	#4*$80,priority(a0)
+	move.w	#priority4,priority(a0)
 	move.b	#7,mapping_frame(a0)
 	move.w	y_pos(a0),objoff_34(a0)
 	move.w	#$10,objoff_36(a0)
@@ -104,7 +104,7 @@ loc_2674C:
 	move.w	#ArtTile_ArtNem_MtzSteam|palette_line_1,art_tile(a1)
 	ori.b	#1<<render_flags.level_fg,render_flags(a1)
 	move.b	#$18,width_pixels(a1)
-	move.w	#4*$80,priority(a1)
+	move.w	#priority4,priority(a1)
 +
 	rts
 ; ===========================================================================

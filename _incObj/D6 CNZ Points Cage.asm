@@ -20,7 +20,7 @@ ObjD6_Init:
 	move.w	#ArtTile_ArtNem_CNZCage,art_tile(a0)
 	move.b	#1<<render_flags.level_fg,render_flags(a0)
 	move.b	#$18,width_pixels(a0)
-	move.w	#1*$80,priority(a0)
+	move.w	#priority1,priority(a0)
 ; loc_2BBA6:
 ObjD6_Main:
 	moveq	#$23,d1
@@ -111,7 +111,7 @@ loc_2BC86:
 	move.w	#ArtTile_ArtNem_CNZBonusSpike,art_tile(a1)
 	move.b	#1<<render_flags.level_fg,render_flags(a1)
 	move.b	#$10,width_pixels(a1)
-	move.w	#4*$80,priority(a1)
+	move.w	#priority4,priority(a1)
 	move.w	#$1E,casino_prize_display_delay(a1)
 	move.w	objoff_2E(a0),objoff_2E(a1)
 	addi.w	#$90,objoff_2E(a0)
@@ -153,7 +153,7 @@ loc_2BD4E:
 	move.l	#Obj25_MapUnc_12382,mappings(a1)
 	move.w	#ArtTile_ArtNem_Ring|palette_line_1,art_tile(a1)
 	move.b	#1<<render_flags.level_fg,render_flags(a1)
-	move.w	#3*$80,priority(a1)
+	move.w	#priority3,priority(a1)
 	move.b	#8,width_pixels(a1)
 	move.w	#$1A,casino_prize_display_delay(a1)
 	move.w	objoff_2E(a0),objoff_2E(a1)

@@ -52,7 +52,7 @@ Obj54_Init:
 	move.l	#Obj54_MapUnc_32DC6,mappings(a1)
 	move.w	#ArtTile_ArtNem_MTZBoss,art_tile(a1)
 	ori.b	#1<<render_flags.level_fg,render_flags(a1)
-	move.w	#6*$80,priority(a1)
+	move.w	#priority6,priority(a1)
 	move.w	x_pos(a0),x_pos(a1)
 	move.w	y_pos(a0),y_pos(a1)
 	move.l	a0,objoff_34(a1)
@@ -112,7 +112,7 @@ Obj54_MainSub0:
 	lea	Ani_obj53(pc),a1
 	bsr.w	AnimateBoss
 	bsr.w	Obj54_AlignSprites
-	move.w	#object_display_list_size*3,d0
+	move.w	#priority3,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 ;loc_3243C
@@ -161,7 +161,7 @@ Obj54_Display:
 	lea	Ani_obj53(pc),a1
 	bsr.w	AnimateBoss
 	bsr.w	Obj54_AlignSprites
-	move.w	#object_display_list_size*3,d0
+	move.w	#priority3,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 ;loc_324DC
@@ -464,7 +464,7 @@ Obj54_MainSub10:
 	lea	Ani_obj53(pc),a1
 	bsr.w	AnimateBoss
 	bsr.w	Obj54_AlignSprites
-	move.w	#object_display_list_size*3,d0
+	move.w	#priority3,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 ;loc_32864
@@ -492,7 +492,7 @@ Obj54_MainSub12:
 	lea	Ani_obj53(pc),a1
 	bsr.w	AnimateBoss
 	bsr.w	Obj54_AlignSprites
-	move.w	#object_display_list_size*3,d0
+	move.w	#priority3,d0
 	jmp	(DisplaySprite3).w
 ; ===========================================================================
 
@@ -579,7 +579,7 @@ Obj53_Init:
 	move.l	#Obj54_MapUnc_32DC6,mappings(a1)
 	move.w	#ArtTile_ArtNem_MTZBoss,art_tile(a1)
 	ori.b	#1<<render_flags.level_fg,render_flags(a1)
-	move.w	#3*$80,priority(a1)
+	move.w	#priority3,priority(a1)
 	addq.b	#2,routine(a1)		; => Obj53_Main
 	move.b	#5,mapping_frame(a1)
 	move.b	byte_329CC(pc,d2.w),objoff_28(a1)
@@ -728,24 +728,24 @@ Obj53_SetAnimPriority:
 	cmpi.w	#$C,d0
 	blt.s	+
 	move.b	#3,mapping_frame(a0)
-	move.w	#1*$80,priority(a0)
+	move.w	#priority1,priority(a0)
 	rts
 ; ===========================================================================
 +
 	move.b	#4,mapping_frame(a0)
-	move.w	#2*$80,priority(a0)
+	move.w	#priority2,priority(a0)
 	rts
 ; ===========================================================================
 +
 	cmpi.w	#-$C,d0
 	blt.s	+
 	move.b	#4,mapping_frame(a0)
-	move.w	#6*$80,priority(a0)
+	move.w	#priority6,priority(a0)
 	rts
 ; ===========================================================================
 +
 	move.b	#5,mapping_frame(a0)
-	move.w	#7*$80,priority(a0)
+	move.w	#priority7,priority(a0)
 	rts
 ; ===========================================================================
 ;loc_32B64
@@ -873,7 +873,7 @@ Obj54_Laser_Init:
 	move.l	#Obj54_MapUnc_32DC6,mappings(a0)
 	move.w	#ArtTile_ArtNem_MTZBoss,art_tile(a0)
 	ori.b	#1<<render_flags.level_fg,render_flags(a0)
-	move.w	#5*$80,priority(a0)
+	move.w	#priority5,priority(a0)
 	move.b	#$12,mapping_frame(a0)
 	addq.b	#2,routine_secondary(a0)	; => Obj54_Laser_Main
 	movea.l	objoff_34(a0),a1 ; a1=object
