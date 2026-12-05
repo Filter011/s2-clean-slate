@@ -15,10 +15,6 @@
 ;  a2 = respawn table
 ; ---------------------------------------------------------------------------
 
-; loc_17AA4
-ObjectsManager:
-	movea.l	(Obj_placement_routine).w,a0
-	jmp	(a0)
 ; ===========================================================================
 ; loc_17AB8
 ObjectsManager_Init:
@@ -43,8 +39,6 @@ ObjectsManager_Init:
     if (Obj_respawn_data_End-Obj_respawn_data)&2
 	move.w	d1,(a2)+
     endif
-
-	move.l	#ObjectsManager_Main,(Obj_placement_routine).w
 
 	lea	(Obj_respawn_index).w,a2	; reset a2
 	moveq	#0,d2
@@ -92,7 +86,7 @@ loc_17B62:
 	move.w	#-1,(Camera_X_pos_last).w	; make sure ObjectsManager_GoingForward is run
 
 ; loc_17B84
-ObjectsManager_Main:
+ObjectsManager:
 	moveq	#-$80,d0
 	move.w	(Camera_X_pos).w,d1
 	add.w	d0,d1

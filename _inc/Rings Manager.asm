@@ -3,10 +3,6 @@
 ; as you move through the level, and otherwise updates them.
 ; ----------------------------------------------------------------------------
 
-; loc_16F88:
-RingsManager:
-	movea.l	(Rings_manager_routine).w,a0
-	jmp	(a0)
 ; ===========================================================================
 ; loc_16F9A:
 RingsManager_Init:
@@ -35,8 +31,6 @@ RingsManager_Init:
 +
 	move.w	d5,(Perfect_rings_left).w	; set the perfect ring amount for the act
 
-	move.l	#RingsManager_Main,(Rings_manager_routine).w
-
 	movea.l	(Ring_start_addr_ROM).w,a1
 	lea	(Ring_Positions).w,a2
 	move.w	(Camera_X_pos).w,d4
@@ -63,7 +57,7 @@ RingsManager_Init:
 	rts
 ; ===========================================================================
 ; loc_16FDE:
-RingsManager_Main:
+RingsManager:
 	lea	(Ring_consumption_table).w,a2
 	move.w	(a2)+,d1
 	subq.w	#1,d1	; are any rings currently being consumed?
