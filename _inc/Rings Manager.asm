@@ -5,19 +5,11 @@
 
 ; loc_16F88:
 RingsManager:
-	moveq	#0,d0
-	move.b	(Rings_manager_routine).w,d0
-	jmp	RingsManager_States(pc,d0.w)
-; ===========================================================================
-; off_16F96:
-RingsManager_States:
-	bra.w	RingsManager_Init	;   0
-	bra.w	RingsManager_Main	;   2
+	movea.l	(Rings_manager_routine).w,a0
+	jmp	(a0)
 ; ===========================================================================
 ; loc_16F9A:
 RingsManager_Init:
-	addq.b	#4,(Rings_manager_routine).w ; => RingsManager_Main
-
 	clearRAM Ring_Positions,Ring_Positions_End
 	; d0 = 0
 	lea	(Ring_consumption_table).w,a1
@@ -42,6 +34,8 @@ RingsManager_Init:
 	dbf	d0,-
 +
 	move.w	d5,(Perfect_rings_left).w	; set the perfect ring amount for the act
+
+	move.l	#RingsManager_Main,(Rings_manager_routine).w
 
 	movea.l	(Ring_start_addr_ROM).w,a1
 	lea	(Ring_Positions).w,a2

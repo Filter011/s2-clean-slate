@@ -1504,10 +1504,10 @@ Tails_CPU_target_y:		ds.w	1
 Tails_interact_ID:		ds.b	1	; object ID of last object stood on
 Tails_CPU_jumping:		ds.b	1
 
-Rings_manager_routine:		ds.b	1
+Rings_manager_routine:		ds.l	1
 Level_started_flag:		ds.b	1
 
-				ds.b	8	; unused
+				ds.b	5	; unused
 
 CNZ_Bumper_routine:		ds.b	1
 				ds.b	1	; unused

@@ -1761,6 +1761,7 @@ Level_FromCheckpoint:
 	move.b	d0,(Update_HUD_timer).w
 	move.l	#ObjectsManager_Init,(Obj_placement_routine).w
 	jsr	(ObjectsManager).w
+	move.l	#RingsManager_Init,(Rings_manager_routine).w
 	jsr	(RingsManager).w
 	jsr	(SpecialCNZBumpers).l
 	jsr	(RunObjects).w
