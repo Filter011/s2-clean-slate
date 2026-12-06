@@ -1821,7 +1821,7 @@ Knuckles_Boundary_Bottom: ;;
 ; loc_1A9BA:
 Knuckles_Boundary_Sides:
 	move.w	d0,x_pos(a0)
-	move.w	#0,2+x_pos(a0) ; subpixel x
+	move.w	#0,x_sub(a0) ; subpixel x
 	move.w	#0,x_vel(a0)
 	move.w	#0,inertia(a0)
 	bra.s	Knuckles_Boundary_CheckBottom
@@ -2819,8 +2819,8 @@ KAnim_Do:
 	adda.w	(a1,d0.w),a1	; calculate address of appropriate animation script
 	move.b	(a1),d0
 	bmi.s	KAnim_WalkRun	; if animation is walk/run/roll/jump, branch
-	move.b	status(a0),d1
-	andi.b	#1<<status.player.x_flip,d1
+	moveq	#1<<status.player.x_flip,d1
+	and.b	status(a0),d1
 	andi.b	#~(1<<render_flags.x_flip|1<<render_flags.y_flip),render_flags(a0)
 	or.b	d1,render_flags(a0)
 	subq.b	#1,anim_frame_duration(a0)	; subtract 1 from frame duration

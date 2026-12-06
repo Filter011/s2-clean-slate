@@ -125,13 +125,13 @@ Touch_Rings.return:
 
 ; loc_170BA:
 Touch_Rings:
+	cmpi.b	#$5A,invulnerable_time(a0)
+	bhs.s	Touch_Rings.return
 	movea.l	(Ring_start_addr_ROM).w,a1	; load start and end addresses
 	movea.l	(Ring_end_addr_ROM).w,a2
 	cmpa.l	a1,a2	; are there no rings in this area?
 	beq.s	Touch_Rings.return	; if so, return
 	movea.w	(Ring_start_addr_RAM).w,a4	; load start address
-	cmpi.b	#$5A,invulnerable_time(a0)
-	bhs.s	Touch_Rings_Done
 	move.w	x_pos(a0),d2	; get character's position
 	move.w	y_pos(a0),d3
 	subq.w	#8,d2	; assume X radius to be 8
