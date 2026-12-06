@@ -291,7 +291,7 @@ CheckRightWallDist_WithRadius:
 	add.w	d0,d3
 	lea	(Primary_Angle).w,a4
 	move.w	#16,a3
-	move.w	#0,d6
+	clr.w	d6
 	bsr.w	FindWall
 	move.b	#$C0,d2
 	bra.w	loc_1ECFE

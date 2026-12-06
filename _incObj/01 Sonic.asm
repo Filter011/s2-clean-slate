@@ -1471,9 +1471,7 @@ Player_SlopeResist:
 	bhs.s	return_1ADCA
 	move.b	angle(a0),d0
 	jsr	(CalcSine).w
-	ext.l	d0
-	asl.l	#5,d0
-	asr.l	#8,d0
+	asr.w	#8-5,d0
 	tst.w	inertia(a0)
 	beq.s	return_1ADCA
 	bmi.s	loc_1ADC6
